@@ -101,7 +101,10 @@ const manProducts = [
     images: ["https://i.pinimg.com/736x/23/e5/04/23e504c0340715dedd9ee503a55246f7.jpg", "shoe1-2.jpg", "https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg", "https://i.pinimg.com/736x/5f/b8/77/5fb8778d28addc867832324f3a552c9f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 201
+    id: 201,
+    stock: 12,
+    sizes: ["6", "7", "8", "9", "10", "11", "12"],
+    colors: ["Black", "White", "Navy"]
   },
   { 
     name: "Adidas Hoodie", 
@@ -111,7 +114,10 @@ const manProducts = [
     images: ["https://i.pinimg.com/736x/bb/db/12/bbdb12585ff709d7ee358d86a7d2e868.jpg", "hoodie1-2.jpg", "https://i.pinimg.com/736x/48/b8/10/48b8101bf681dca624173b045c67047d.jpg", "https://i.pinimg.com/736x/46/53/7b/46537b94daee45a0c445553eaba4969e.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 202
+    id: 202,
+    stock: 18,
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["Black", "Gray", "White", "Red"]
   },
   { 
     name: "  Shoes", 
@@ -121,7 +127,10 @@ const manProducts = [
     images: ["https://i.pinimg.com/1200x/d8/20/68/d8206835e100174a6affd66aa0c52f34.jpg", "shoe2-2.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 203
+    id: 203,
+    stock: 14,
+    sizes: ["6", "7", "8", "9", "10", "11"],
+    colors: ["Black", "Brown", "White"]
   },
   { 
     name: "Adidas Top", 
@@ -131,7 +140,10 @@ const manProducts = [
     images: ["https://i.pinimg.com/736x/2e/c0/c4/2ec0c467afe6840035082f9b28491db6.jpg", "top2-2.jpg", "https://i.pinimg.com/736x/ec/ee/73/ecee734a0e7de314aaf424b81ddcf43f.jpg", "https://i.pinimg.com/736x/80/33/a4/8033a49a1af88a4e4b3e22abd2795173.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 204
+    id: 204,
+    stock: 22,
+    sizes: ["XS", "S", "M", "L", "XL"],
+    colors: ["Black", "White", "Blue", "Green"]
   }
 ];
 
@@ -145,7 +157,10 @@ const womanProducts = [
     images: ["https://i.pinimg.com/1200x/6e/3b/6c/6e3b6cff7af0c7e6445103d02f2bef5e.jpg", "shoe2-2.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 301
+    id: 301,
+    stock: 16,
+    sizes: ["5", "6", "7", "8", "9", "10"],
+    colors: ["Pink", "Black", "White"]
   },
   { 
     name: "Adidas Top", 
@@ -155,7 +170,10 @@ const womanProducts = [
     images: ["https://i.pinimg.com/736x/4e/eb/87/4eeb87bf5846416ea6b1118fc8cde99f.jpg", "top2-2.jpg", "https://i.pinimg.com/736x/ec/ee/73/ecee734a0e7de314aaf424b81ddcf43f.jpg", "https://i.pinimg.com/736x/80/33/a4/8033a49a1af88a4e4b3e22abd2795173.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 302
+    id: 302,
+    stock: 25,
+    sizes: ["XS", "S", "M", "L", "XL"],
+    colors: ["Pink", "White", "Black", "Purple"]
   },
   { 
     name: "Adidas Shoes", 
@@ -165,7 +183,10 @@ const womanProducts = [
     images: ["https://i.pinimg.com/736x/0b/04/3f/0b043f52344b2b02ced9dd8180b7fd9f.jpg", "shoe1-2.jpg", "https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg", "https://i.pinimg.com/736x/5f/b8/77/5fb8778d28addc867832324f3a552c9f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 303
+    id: 303,
+    stock: 11,
+    sizes: ["5", "6", "7", "8", "9"],
+    colors: ["Black", "Gold", "Silver"]
   },
   { 
     name: "Adidas Hoodie", 
@@ -175,7 +196,10 @@ const womanProducts = [
     images: ["https://i.pinimg.com/1200x/31/3b/dd/313bddd858f231c5644ae6e5d25947a9.jpg", "hoodie1-2.jpg", "https://i.pinimg.com/736x/48/b8/10/48b8101bf681dca624173b045c67047d.jpg", "https://i.pinimg.com/736x/46/53/7b/46537b94daee45a0c445553eaba4969e.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 304
+    id: 304,
+    stock: 19,
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["Pink", "Purple", "White"]
   }
 ];
 
@@ -191,7 +215,10 @@ const perfumeProducts = [
     images: ["https://i.pinimg.com/736x/e6/2a/dd/e62add3a0c3a2bfccfacf29f629462f3.jpg", "https://i.pinimg.com/1200x/7d/64/b6/7d64b6e01c7e80aaf1b6e12b43869e05.jpg", "https://i.pinimg.com/736x/07/bd/f4/07bdf49f32f7941c8a751ea6dad4dc0f.jpg", "https://i.pinimg.com/736x/73/3b/ab/733bab8fc475717d3e54eea4aa63fe9e.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Nike",
-    id: 401
+    id: 401,
+    stock: 17,
+    sizes: ["50ml", "100ml", "200ml"],
+    colors: ["Blue", "Black", "Silver"]
   },
   { 
     name: "Gucci Perfume", 
@@ -201,7 +228,10 @@ const perfumeProducts = [
     images: ["https://i.pinimg.com/1200x/7d/64/b6/7d64b6e01c7e80aaf1b6e12b43869e05.jpg", "https://i.pinimg.com/736x/07/bd/f4/07bdf49f32f7941c8a751ea6dad4dc0f.jpg", "https://i.pinimg.com/736x/73/3b/ab/733bab8fc475717d3e54eea4aa63fe9e.jpg", "https://i.pinimg.com/736x/e6/2a/dd/e62add3a0c3a2bfccfacf29f629462f3.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Gucci",
-    id: 402
+    id: 402,
+    stock: 10,
+    sizes: ["50ml", "100ml"],
+    colors: ["Gold", "Red"]
   },
   { 
     name: "Adidas Perfume", 
@@ -211,7 +241,10 @@ const perfumeProducts = [
     images: ["https://i.pinimg.com/736x/07/bd/f4/07bdf49f32f7941c8a751ea6dad4dc0f.jpg", "https://i.pinimg.com/736x/73/3b/ab/733bab8fc475717d3e54eea4aa63fe9e.jpg", "https://i.pinimg.com/736x/e6/2a/dd/e62add3a0c3a2bfccfacf29f629462f3.jpg", "https://i.pinimg.com/1200x/7d/64/b6/7d64b6e01c7e80aaf1b6e12b43869e05.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 403
+    id: 403,
+    stock: 21,
+    sizes: ["50ml", "100ml", "200ml"],
+    colors: ["Black", "Blue", "White"]
   },
   { 
     name: "Luis Vuitton Perfume", 
@@ -221,7 +254,10 @@ const perfumeProducts = [
     images: ["https://i.pinimg.com/736x/73/3b/ab/733bab8fc475717d3e54eea4aa63fe9e.jpg", "https://i.pinimg.com/736x/e6/2a/dd/e62add3a0c3a2bfccfacf29f629462f3.jpg", "https://i.pinimg.com/1200x/7d/64/b6/7d64b6e01c7e80aaf1b6e12b43869e05.jpg", "https://i.pinimg.com/736x/07/bd/f4/07bdf49f32f7941c8a751ea6dad4dc0f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Luis Vuitton",
-    id: 404
+    id: 404,
+    stock: 8,
+    sizes: ["100ml"],
+    colors: ["Brown", "Gold"]
   },
   { 
     name: "Nike Perfume", 
@@ -231,7 +267,10 @@ const perfumeProducts = [
     images: ["https://i.pinimg.com/736x/e6/2a/dd/e62add3a0c3a2bfccfacf29f629462f3.jpg", "https://i.pinimg.com/1200x/7d/64/b6/7d64b6e01c7e80aaf1b6e12b43869e05.jpg", "https://i.pinimg.com/736x/07/bd/f4/07bdf49f32f7941c8a751ea6dad4dc0f.jpg", "https://i.pinimg.com/736x/73/3b/ab/733bab8fc475717d3e54eea4aa63fe9e.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Nike",
-    id: 405
+    id: 405,
+    stock: 24,
+    sizes: ["50ml", "100ml", "200ml"],
+    colors: ["Blue", "Silver", "Black"]
   }
   
 ];
@@ -244,7 +283,10 @@ const watchProducts = [
     images: ["https://i.pinimg.com/1200x/17/72/48/17724890396cc18e5c65474ecef8615c.jpg", "https://i.pinimg.com/736x/36/7f/18/367f18bff93ee1a8c943c8ff65cde316.jpg", "https://i.pinimg.com/736x/25/92/d4/2592d4468463a28f96c02ca8094bd381.jpg", "https://i.pinimg.com/1200x/3e/d3/74/3ed374cd5e1d8c26589a0611c6a5912f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 501
+    id: 501,
+    stock: 13,
+    sizes: ["40", "41", "42", "43", "44"],
+    colors: ["Black", "Silver", "Gold"]
   },
   { 
     name: "Adidas Watch", 
@@ -254,7 +296,10 @@ const watchProducts = [
     images: ["https://i.pinimg.com/736x/36/7f/18/367f18bff93ee1a8c943c8ff65cde316.jpg", "https://i.pinimg.com/736x/25/92/d4/2592d4468463a28f96c02ca8094bd381.jpg", "https://i.pinimg.com/1200x/3e/d3/74/3ed374cd5e1d8c26589a0611c6a5912f.jpg", "https://i.pinimg.com/1200x/17/72/48/17724890396cc18e5c65474ecef8615c.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 502
+    id: 502,
+    stock: 9,
+    sizes: ["40", "41", "42", "43"],
+    colors: ["Black", "Brown"]
   },
   { 
     name: "Adidas Watch", 
@@ -264,7 +309,10 @@ const watchProducts = [
     images: ["https://i.pinimg.com/736x/25/92/d4/2592d4468463a28f96c02ca8094bd381.jpg", "https://i.pinimg.com/1200x/3e/d3/74/3ed374cd5e1d8c26589a0611c6a5912f.jpg", "https://i.pinimg.com/1200x/17/72/48/17724890396cc18e5c65474ecef8615c.jpg", "https://i.pinimg.com/736x/36/7f/18/367f18bff93ee1a8c943c8ff65cde316.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 503
+    id: 503,
+    stock: 18,
+    sizes: ["40", "41", "42", "43", "44", "45"],
+    colors: ["Silver", "Black", "White"]
   },
   { 
     name: "Adidas Watch", 
@@ -274,7 +322,10 @@ const watchProducts = [
     images: ["https://i.pinimg.com/1200x/3e/d3/74/3ed374cd5e1d8c26589a0611c6a5912f.jpg", "https://i.pinimg.com/1200x/17/72/48/17724890396cc18e5c65474ecef8615c.jpg", "https://i.pinimg.com/736x/36/7f/18/367f18bff93ee1a8c943c8ff65cde316.jpg", "https://i.pinimg.com/736x/25/92/d4/2592d4468463a28f96c02ca8094bd381.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 504
+    id: 504,
+    stock: 20,
+    sizes: ["40", "41", "42", "43"],
+    colors: ["Gold", "Silver", "Black"]
   },
   { 
     name: "Adidas Watch", 
@@ -284,7 +335,10 @@ const watchProducts = [
     images: ["https://i.pinimg.com/736x/36/7f/18/367f18bff93ee1a8c943c8ff65cde316.jpg", "https://i.pinimg.com/736x/25/92/d4/2592d4468463a28f96c02ca8094bd381.jpg", "https://i.pinimg.com/1200x/3e/d3/74/3ed374cd5e1d8c26589a0611c6a5912f.jpg", "https://i.pinimg.com/1200x/17/72/48/17724890396cc18e5c65474ecef8615c.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 505
+    id: 505,
+    stock: 15,
+    sizes: ["40", "41", "42", "43", "44"],
+    colors: ["Black", "Silver"]
   }
   
 ];
@@ -297,7 +351,10 @@ const shoesProducts = [
     images: ["https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg", "https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg", "https://i.pinimg.com/736x/5f/b8/77/5fb8778d28addc867832324f3a552c9f.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 601
+    id: 601,
+    stock: 16,
+    sizes: ["6", "7", "8", "9", "10", "11", "12"],
+    colors: ["Black", "White", "Red"]
   },
   { 
     name: "Adidas Shoes", 
@@ -307,7 +364,10 @@ const shoesProducts = [
     images: ["https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg", "https://i.pinimg.com/736x/5f/b8/77/5fb8778d28addc867832324f3a552c9f.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 602
+    id: 602,
+    stock: 12,
+    sizes: ["7", "8", "9", "10", "11"],
+    colors: ["Black", "Blue", "Gray"]
   },
   { 
     name: "Adidas Shoes", 
@@ -317,7 +377,10 @@ const shoesProducts = [
     images: ["https://i.pinimg.com/736x/5f/b8/77/5fb8778d28addc867832324f3a552c9f.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg", "https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 603
+    id: 603,
+    stock: 23,
+    sizes: ["6", "7", "8", "9", "10"],
+    colors: ["White", "Black", "Navy"]
   },
    { 
     name: "Adidas Shoes", 
@@ -327,7 +390,10 @@ const shoesProducts = [
     images: ["https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg", "https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg", "https://i.pinimg.com/736x/5f/b8/77/5fb8778d28addc867832324f3a552c9f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 604
+    id: 604,
+    stock: 14,
+    sizes: ["6", "7", "8", "9", "10", "11"],
+    colors: ["Black", "Brown"]
   },
   { 
     name: "Adidas Shoes", 
@@ -336,7 +402,10 @@ const shoesProducts = [
     discount: 40,
     images: ["https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg"],
     brand: "Adidas",
-    id: 605
+    id: 605,
+    stock: 11,
+    sizes: ["8", "9", "10", "11", "12"],
+    colors: ["Black", "White", "Blue"]
   }
 ];
 const bagProducts = [
@@ -348,7 +417,10 @@ const bagProducts = [
     images: ["https://i.pinimg.com/1200x/a6/3c/10/a63c101e62afa9c058fe59d718cb3d2f.jpg", "https://i.pinimg.com/736x/73/3b/ab/733bab8fc475717d3e54eea4aa63fe9e.jpg", "https://i.pinimg.com/1200x/3e/d3/74/3ed374cd5e1d8c26589a0611c6a5912f.jpg", "https://i.pinimg.com/1200x/a6/3c/10/a63c101e62afa9c058fe59d718cb3d2f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 701
+    id: 701,
+    stock: 19,
+    sizes: ["Small", "Medium", "Large"],
+    colors: ["Black", "Brown", "Gray"]
   },
   { 
     name: "Adidas Bag", 
@@ -358,7 +430,10 @@ const bagProducts = [
     images: ["https://i.pinimg.com/736x/73/3b/ab/733bab8fc475717d3e54eea4aa63fe9e.jpg", "https://i.pinimg.com/1200x/3e/d3/74/3ed374cd5e1d8c26589a0611c6a5912f.jpg", "https://i.pinimg.com/1200x/a6/3c/10/a63c101e62afa9c058fe59d718cb3d2f.jpg", "https://i.pinimg.com/736x/73/3b/ab/733bab8fc475717d3e54eea4aa63fe9e.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 702
+    id: 702,
+    stock: 13,
+    sizes: ["Medium", "Large"],
+    colors: ["Black", "Gold"]
   },
   { 
     name: "Adidas Bag", 
@@ -368,7 +443,10 @@ const bagProducts = [
     images: ["https://i.pinimg.com/1200x/3e/d3/74/3ed374cd5e1d8c26589a0611c6a5912f.jpg", "https://i.pinimg.com/1200x/a6/3c/10/a63c101e62afa9c058fe59d718cb3d2f.jpg", "https://i.pinimg.com/736x/73/3b/ab/733bab8fc475717d3e54eea4aa63fe9e.jpg", "https://i.pinimg.com/1200x/3e/d3/74/3ed374cd5e1d8c26589a0611c6a5912f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 703
+    id: 703,
+    stock: 21,
+    sizes: ["Small", "Medium", "Large", "XL"],
+    colors: ["Brown", "Black", "Tan"]
   }
   ,
   { 
@@ -379,7 +457,10 @@ const bagProducts = [
     images: ["https://i.pinimg.com/1200x/3e/d3/74/3ed374cd5e1d8c26589a0611c6a5912f.jpg", "https://i.pinimg.com/1200x/a6/3c/10/a63c101e62afa9c058fe59d718cb3d2f.jpg", "https://i.pinimg.com/736x/73/3b/ab/733bab8fc475717d3e54eea4aa63fe9e.jpg", "https://i.pinimg.com/1200x/3e/d3/74/3ed374cd5e1d8c26589a0611c6a5912f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 704
+    id: 704,
+    stock: 17,
+    sizes: ["Medium", "Large"],
+    colors: ["Black", "Navy"]
   }
   ,
   { 
@@ -390,7 +471,10 @@ const bagProducts = [
     images: ["https://i.pinimg.com/1200x/a6/3c/10/a63c101e62afa9c058fe59d718cb3d2f.jpg", "https://i.pinimg.com/736x/73/3b/ab/733bab8fc475717d3e54eea4aa63fe9e.jpg", "https://i.pinimg.com/1200x/3e/d3/74/3ed374cd5e1d8c26589a0611c6a5912f.jpg", "https://i.pinimg.com/1200x/a6/3c/10/a63c101e62afa9c058fe59d718cb3d2f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 705
+    id: 705,
+    stock: 24,
+    sizes: ["Small", "Medium", "Large"],
+    colors: ["Brown", "Black"]
   }
 ];
 
@@ -484,6 +568,33 @@ document.addEventListener('click', (e) => {
         // Fallback if CartManager is not loaded
         console.warn('CartManager not loaded');
         window.location.href = 'checkout.html';
+      }
+    }
+  }
+
+  // ================= ADD TO CART BUTTON HANDLER =================
+  if (e.target.classList.contains('cart-btn') || e.target.classList.contains('add-cart-btn')) {
+    e.preventDefault();
+    const card = e.target.closest('.card-item');
+    if (card) {
+      const productId = card.dataset.id;
+      
+      // Find the product from all arrays
+      let product = null;
+      if (typeof products !== 'undefined') {
+        for (let arr of [products, manProducts, womanProducts, perfumeProducts, watchProducts, shoesProducts, bagProducts]) {
+          if (arr) {
+            product = arr.find(p => p.id === parseInt(productId));
+            if (product) break;
+          }
+        }
+      }
+
+      // If product found, show modal
+      if (product && typeof showProductModal !== 'undefined') {
+        showProductModal(product);
+      } else {
+        alert('Product details not found');
       }
     }
   }

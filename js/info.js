@@ -215,6 +215,31 @@ document.addEventListener('DOMContentLoaded', function () {
   const buyBtn = document.querySelector('.buy');
   if (buyBtn) {
     buyBtn.addEventListener('click', () => {
+      // Get selected size and color
+      const selectedSizeBtn = document.querySelector('.size-btn.active');
+      const selectedColorBtn = document.querySelector('.color-btn.active');
+      
+      if (!selectedSizeBtn || !selectedColorBtn) {
+        alert('Please select both size and color');
+        return;
+      }
+
+      const product = {
+        name: document.querySelector('.product-title').textContent,
+        price: parseInt(
+          document.querySelector('.price').textContent.replace(/[^\d]/g, '')
+        ),
+        desc: document.querySelector('.product-desc').textContent,
+        images: [mainImg.src],
+        size: selectedSizeBtn.dataset.size,
+        color: selectedColorBtn.dataset.color
+      };
+
+      if (typeof CartManager !== 'undefined') {
+        const cartManager = new CartManager();
+        cartManager.addToCart(product);
+      }
+      
       window.location.href = 'checkout.html';
     });
   }

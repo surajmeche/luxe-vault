@@ -45,6 +45,39 @@ const currentPage = window.location.pathname.split('/').pop() || 'index2.html';
 let allProductsForPage = [];
 let currentGridId = 'products-grid'; // default
 
+// Helper function to find product by ID across all arrays
+function findProductById(productId) {
+  if (typeof products !== 'undefined') {
+    const found = products.find(p => p.id === productId);
+    if (found) return found;
+  }
+  if (typeof manProducts !== 'undefined') {
+    const found = manProducts.find(p => p.id === productId);
+    if (found) return found;
+  }
+  if (typeof womanProducts !== 'undefined') {
+    const found = womanProducts.find(p => p.id === productId);
+    if (found) return found;
+  }
+  if (typeof shoesProducts !== 'undefined') {
+    const found = shoesProducts.find(p => p.id === productId);
+    if (found) return found;
+  }
+  if (typeof perfumeProducts !== 'undefined') {
+    const found = perfumeProducts.find(p => p.id === productId);
+    if (found) return found;
+  }
+  if (typeof watchProducts !== 'undefined') {
+    const found = watchProducts.find(p => p.id === productId);
+    if (found) return found;
+  }
+  if (typeof bagProducts !== 'undefined') {
+    const found = bagProducts.find(p => p.id === productId);
+    if (found) return found;
+  }
+  return null;
+}
+
 // Add CSS for number input styling
 const styleSheet = document.createElement('style');
 styleSheet.textContent = `
@@ -284,14 +317,11 @@ function attachCardButtons(card, product) {
         e.stopPropagation();
         const card = this.closest('.card-item');
         const productId = parseInt(card.dataset.id);
-        const foundProduct = allProductsForPage.find(p => p.id === productId);
+        const foundProduct = findProductById(productId);
         
-        if (foundProduct && typeof CartManager !== 'undefined') {
-          const cart = new CartManager();
-          cart.addToCart(foundProduct);
-          setTimeout(() => {
-            window.location.href = 'checkout.html';
-          }, 500);
+        if (foundProduct && typeof showProductModal !== 'undefined') {
+          window.redirectToCheckout = true;
+          showProductModal(foundProduct);
         }
       };
     });
@@ -301,11 +331,10 @@ function attachCardButtons(card, product) {
         e.stopPropagation();
         const card = this.closest('.card-item');
         const productId = parseInt(card.dataset.id);
-        const foundProduct = allProductsForPage.find(p => p.id === productId);
+        const foundProduct = findProductById(productId);
         
-        if (foundProduct && typeof CartManager !== 'undefined') {
-          const cart = new CartManager();
-          cart.addToCart(foundProduct);
+        if (foundProduct && typeof showProductModal !== 'undefined') {
+          showProductModal(foundProduct);
         }
       };
     });
@@ -317,12 +346,9 @@ function attachCardButtons(card, product) {
     if (buyBtn) {
       buyBtn.onclick = function(e) {
         e.stopPropagation();
-        if (product && typeof CartManager !== 'undefined') {
-          const cart = new CartManager();
-          cart.addToCart(product);
-          setTimeout(() => {
-            window.location.href = 'checkout.html';
-          }, 500);
+        if (product && typeof showProductModal !== 'undefined') {
+          window.redirectToCheckout = true;
+          showProductModal(product);
         }
       };
     }
@@ -330,9 +356,8 @@ function attachCardButtons(card, product) {
     if (cartBtn) {
       cartBtn.onclick = function(e) {
         e.stopPropagation();
-        if (product && typeof CartManager !== 'undefined') {
-          const cart = new CartManager();
-          cart.addToCart(product);
+        if (product && typeof showProductModal !== 'undefined') {
+          showProductModal(product);
         }
       };
     }
@@ -347,12 +372,9 @@ function attachCardButtonsForProduct(card, product) {
   if (buyBtn) {
     buyBtn.onclick = function(e) {
       e.stopPropagation();
-      if (product && typeof CartManager !== 'undefined') {
-        const cart = new CartManager();
-        cart.addToCart(product);
-        setTimeout(() => {
-          window.location.href = 'checkout.html';
-        }, 500);
+      if (product && typeof showProductModal !== 'undefined') {
+        window.redirectToCheckout = true;
+        showProductModal(product);
       }
     };
   }
@@ -360,9 +382,8 @@ function attachCardButtonsForProduct(card, product) {
   if (cartBtn) {
     cartBtn.onclick = function(e) {
       e.stopPropagation();
-      if (product && typeof CartManager !== 'undefined') {
-        const cart = new CartManager();
-        cart.addToCart(product);
+      if (product && typeof showProductModal !== 'undefined') {
+        showProductModal(product);
       }
     };
   }
