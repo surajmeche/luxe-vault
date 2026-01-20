@@ -1,0 +1,14 @@
+@media (min-width: 1400px) {
+    .p-contain {
+        max-width: 999px;
+        grid-template-columns: 2fr 1fr;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 515px) {
+    .p-grid .card-item {
+        max-width: 150px;
+        
+    }
+}

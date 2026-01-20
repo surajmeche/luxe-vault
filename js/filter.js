@@ -1,0 +1,654 @@
+// ================= CATEGORY PRODUCTS =================//
+const categoryProducts = {
+  'deal.html': [],
+  'clothes.html': [],
+  'shoes.html': [],
+  'perfume.html': [],
+  'watch.html': [],
+  'bag.html': []
+};
+
+// Mapping of pages to grid container IDs
+const pageGridMapping = {
+  'deal.html': 'cards-wrapper',
+  'clothes.html': 'cards-wrapper',
+  'shoes.html': 'shoes-grid',
+  'perfume.html': 'products-grid',
+  'watch.html': 'watch-grid',
+  'bag.html': 'bag-grid'
+};
+
+// Function to initialize category products
+function initializeCategoryProducts() {
+  if (typeof products !== 'undefined') {
+    categoryProducts['deal.html'] = products;
+  }
+  if (typeof manProducts !== 'undefined' && typeof womanProducts !== 'undefined') {
+    categoryProducts['clothes.html'] = [...manProducts, ...womanProducts];
+  }
+  if (typeof shoesProducts !== 'undefined') {
+    categoryProducts['shoes.html'] = shoesProducts;
+  }
+  if (typeof perfumeProducts !== 'undefined') {
+    categoryProducts['perfume.html'] = perfumeProducts;
+  }
+  if (typeof watchProducts !== 'undefined') {
+    categoryProducts['watch.html'] = watchProducts;
+  }
+  if (typeof bagProducts !== 'undefined') {
+    categoryProducts['bag.html'] = bagProducts;
+  }
+}
+
+// Get current page and products
+const currentPage = window.location.pathname.split('/').pop() || 'index2.html';
+let allProductsForPage = [];
+let currentGridId = 'products-grid'; // default
+
+// Add CSS for number input styling
+const styleSheet = document.createElement('style');
+styleSheet.textContent = `
+  input[type="number"] {
+    color: #C9A24D !important;
+    font-weight: 600;
+  }
+  input[type="number"]::placeholder {
+    color: #C9A24D !important;
+    opacity: 0.7;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+`;
+document.head.appendChild(styleSheet);
+
+// ================= FILTER FUNCTIONALITY =================
+document.addEventListener('DOMContentLoaded', function() {
+  initializeCategoryProducts();
+  allProductsForPage = categoryProducts[currentPage] || [];
+  currentGridId = pageGridMapping[currentPage] || 'products-grid';
+  
+  console.log('Page:', currentPage, '| Products:', allProductsForPage.length, '| Grid ID:', currentGridId);
+  setupFilters();
+});
+
+function setupFilters() {
+  const isLandingPage = currentPage === 'index2.html' || !currentPage.includes('.html');
+  
+  if (!isLandingPage) {
+    // Show all products initially (for category pages)
+    displayProducts(allProductsForPage);
+    
+    // Find Apply buttons and attach click handlers
+    document.querySelectorAll('button').forEach(btn => {
+      if (btn.textContent.trim() === 'Apply') {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          applyFilters();
+        });
+      }
+    });
+    
+    // Add real-time filter listeners
+    setupRealtimeFilters();
+    
+    // Setup trendy section filter links
+    setupTrendyFilters();
+  }
+  
+  // Setup search functionality (works on all pages)
+  setupSearch();
+}
+
+function setupRealtimeFilters() {
+  // Listen to brand radio button changes
+  document.querySelectorAll('input[name="brand"]').forEach(input => {
+    input.addEventListener('change', function() {
+      applyFilters();
+    });
+  });
+  
+  // Listen to price input changes - use 'input' event for real-time filtering
+  document.querySelectorAll('.price-nav input[type="number"]').forEach(input => {
+    input.addEventListener('input', function() {
+      applyFilters();
+    });
+  });
+  
+  // Listen to discount input changes - use 'input' event for real-time filtering
+  document.querySelectorAll('.discount-nav input[type="number"]').forEach(input => {
+    input.addEventListener('input', function() {
+      applyFilters();
+    });
+  });
+}
+
+function setupTrendyFilters() {
+  document.querySelectorAll('.trendy-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const filterType = this.getAttribute('data-filter');
+      applyTrendyFilter(filterType);
+    });
+  });
+}
+
+function applyTrendyFilter(filterType) {
+  let filtered = [...allProductsForPage];
+  
+  switch(filterType) {
+    case 'trending':
+      // Show all products (no specific filter)
+      filtered = [...allProductsForPage];
+      break;
+    case 'new-arrivals':
+      // Could filter by date if available
+      break;
+    case 'best-sellers':
+      // Sort by popularity/sales (assuming a sales field)
+      filtered.sort((a, b) => (b.sales || 0) - (a.sales || 0));
+      break;
+    case 'best-quality':
+      // Filter by high discount/rating (quality indicator)
+      filtered = filtered.filter(p => (p.discount || 0) >= 20);
+      break;
+    case 'sale':
+      // Filter by discount availability
+      filtered = filtered.filter(p => (p.discount || 0) > 0);
+      break;
+    case 'discount':
+      // Filter by high discount
+      filtered = filtered.filter(p => (p.discount || 0) >= 25);
+      break;
+  }
+  
+  console.log('Trendy filter applied:', filterType, '| Results:', filtered.length);
+  displayProducts(filtered);
+}
+
+function applyFilters() {
+  let filtered = [...allProductsForPage];
+  
+  // Filter by brand - check all radio buttons on the page
+  const selectedBrand = document.querySelector('input[name="brand"]:checked');
+  if (selectedBrand && selectedBrand.value.trim() !== '') {
+    filtered = filtered.filter(p => p.brand === selectedBrand.value);
+    console.log('Filtered by brand:', selectedBrand.value, '| Results:', filtered.length);
+  }
+  
+  // Filter by price - find price inputs in the closest filter container
+  const priceInputs = document.querySelectorAll('input[type="number"]');
+  let minPriceInput = null;
+  let maxPriceInput = null;
+  
+  // Get price inputs from .price-nav or similar containers
+  const priceNav = document.querySelector('.price-nav');
+  if (priceNav) {
+    const inputs = priceNav.querySelectorAll('input[type="number"]');
+    if (inputs.length >= 2) {
+      minPriceInput = inputs[0];
+      maxPriceInput = inputs[1];
+    }
+  }
+  
+  if (minPriceInput && maxPriceInput) {
+    const minPrice = parseInt(minPriceInput.value) || 0;
+    const maxPrice = parseInt(maxPriceInput.value) || 999999;
+    if (minPrice > 0 || maxPrice < 999999) {
+      filtered = filtered.filter(p => p.price >= minPrice && p.price <= maxPrice);
+      console.log('Filtered by price:', minPrice, '-', maxPrice, '| Results:', filtered.length);
+    }
+  }
+  
+  // Filter by discount - find discount inputs in the closest filter container
+  const discountNav = document.querySelector('.discount-nav');
+  if (discountNav) {
+    const inputs = discountNav.querySelectorAll('input[type="number"]');
+    if (inputs.length >= 2) {
+      const minDiscount = parseInt(inputs[0].value) || 0;
+      const maxDiscount = parseInt(inputs[1].value) || 999999;
+      if (minDiscount > 0 || maxDiscount < 999999) {
+        filtered = filtered.filter(p => {
+          const discount = p.discount || 0;
+          return discount >= minDiscount && discount <= maxDiscount;
+        });
+        console.log('Filtered by discount:', minDiscount, '-', maxDiscount, '| Results:', filtered.length);
+      }
+    }
+  }
+  
+  console.log('Final filtered products:', filtered.length);
+  displayProducts(filtered);
+}
+
+function displayProducts(products) {
+  const wrapper = document.getElementById(currentGridId);
+  if (!wrapper) {
+    console.warn('Container with ID "' + currentGridId + '" not found');
+    return;
+  }
+
+  wrapper.innerHTML = '';
+
+  if (products.length === 0) {
+    wrapper.innerHTML = '<p class="text-center text-muted w-100">No products found</p>';
+    return;
+  }
+
+  products.forEach(product => {
+    const card = document.createElement('div');
+    card.className = 'card-item';
+    card.dataset.id = product.id;
+    const mainImg = product.images && product.images.length > 0 ? product.images[0] : 'placeholder.jpg';
+
+    card.innerHTML = `
+      <img src="${mainImg}" alt="${product.name}">
+      <h5>${product.name}</h5>
+      <div class="card-info">
+        <div style="flex: 1;">
+          <span>${product.desc}</span>
+        </div>
+        <div style="flex: 1; text-align: right;">
+          <span class="price">Rs ${product.price}</span>
+          ${currentPage === 'deal.html' && product.discount ? `<span class="discount">${product.discount}% OFF</span>` : ''}
+        </div>
+      </div>
+      <div class="card-buttons">
+        <button class="buy-btn">BUY</button>
+        <button class="cart-btn">ADD TO CART</button>
+      </div>
+    `;
+
+    card.addEventListener('click', function(e) {
+      if (e.target.tagName === 'BUTTON') return;
+      window.location.href = `info.html?id=${product.id}`;
+    });
+
+    wrapper.appendChild(card);
+  });
+
+  // Attach button handlers
+  attachCardButtons();
+}
+
+function attachCardButtons(card, product) {
+  if (!card) {
+    // Default behavior - attach to all cards on page
+    document.querySelectorAll('.buy-btn').forEach(btn => {
+      btn.onclick = function(e) {
+        e.stopPropagation();
+        const card = this.closest('.card-item');
+        const productId = parseInt(card.dataset.id);
+        const foundProduct = allProductsForPage.find(p => p.id === productId);
+        
+        if (foundProduct && typeof CartManager !== 'undefined') {
+          const cart = new CartManager();
+          cart.addToCart(foundProduct);
+          setTimeout(() => {
+            window.location.href = 'checkout.html';
+          }, 500);
+        }
+      };
+    });
+
+    document.querySelectorAll('.cart-btn').forEach(btn => {
+      btn.onclick = function(e) {
+        e.stopPropagation();
+        const card = this.closest('.card-item');
+        const productId = parseInt(card.dataset.id);
+        const foundProduct = allProductsForPage.find(p => p.id === productId);
+        
+        if (foundProduct && typeof CartManager !== 'undefined') {
+          const cart = new CartManager();
+          cart.addToCart(foundProduct);
+        }
+      };
+    });
+  } else {
+    // Specific card provided - attach to that card's buttons
+    const buyBtn = card.querySelector('.buy-btn');
+    const cartBtn = card.querySelector('.cart-btn');
+    
+    if (buyBtn) {
+      buyBtn.onclick = function(e) {
+        e.stopPropagation();
+        if (product && typeof CartManager !== 'undefined') {
+          const cart = new CartManager();
+          cart.addToCart(product);
+          setTimeout(() => {
+            window.location.href = 'checkout.html';
+          }, 500);
+        }
+      };
+    }
+    
+    if (cartBtn) {
+      cartBtn.onclick = function(e) {
+        e.stopPropagation();
+        if (product && typeof CartManager !== 'undefined') {
+          const cart = new CartManager();
+          cart.addToCart(product);
+        }
+      };
+    }
+  }
+}
+
+// Attach buttons for specific product (used in landing page search)
+function attachCardButtonsForProduct(card, product) {
+  const buyBtn = card.querySelector('.buy-btn');
+  const cartBtn = card.querySelector('.cart-btn');
+  
+  if (buyBtn) {
+    buyBtn.onclick = function(e) {
+      e.stopPropagation();
+      if (product && typeof CartManager !== 'undefined') {
+        const cart = new CartManager();
+        cart.addToCart(product);
+        setTimeout(() => {
+          window.location.href = 'checkout.html';
+        }, 500);
+      }
+    };
+  }
+  
+  if (cartBtn) {
+    cartBtn.onclick = function(e) {
+      e.stopPropagation();
+      if (product && typeof CartManager !== 'undefined') {
+        const cart = new CartManager();
+        cart.addToCart(product);
+      }
+    };
+  }
+}
+
+// Helper function to clear price filter
+function clearPriceFilter(button) {
+  const priceNav = button.closest('.price-nav') || document.querySelector('.price-nav');
+  if (priceNav) {
+    const inputs = priceNav.querySelectorAll('input[type="number"]');
+    inputs.forEach(input => input.value = '');
+  }
+}
+
+// ================= SEARCH FUNCTIONALITY =================
+function setupSearch() {
+  // Find search input in navbar
+  const searchInput = document.querySelector('.search-container input[type="text"]');
+  const searchButton = document.querySelector('.search-button');
+  
+  if (!searchInput) {
+    // Wait for navbar to be loaded, then try again
+    console.log('Search input not found, retrying in 200ms...');
+    setTimeout(() => setupSearch(), 200);
+    return;
+  }
+  
+  console.log('Search functionality initialized on page:', currentPage);
+  
+  // Real-time search as user types
+  searchInput.addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase().trim();
+    console.log('Search input:', searchTerm, 'Current page:', currentPage);
+    
+    // Check if we're on landing page (index2.html)
+    const isLandingPage = currentPage === 'index2.html' || !currentPage.includes('.html');
+    
+    if (searchTerm === '') {
+      // If search is empty
+      if (isLandingPage) {
+        // On landing page, restore all products to all sections
+        console.log('Restoring all landing page products');
+        displayAllLandingProducts();
+      } else {
+        // On category page, show filtered products
+        applyFilters();
+      }
+    } else {
+      // Perform search
+      if (isLandingPage) {
+        // Search across all products from all categories
+        console.log('Searching all products for:', searchTerm);
+        searchAllProducts(searchTerm);
+      } else {
+        // Search only in current category
+        console.log('Searching current category for:', searchTerm);
+        searchCurrentCategory(searchTerm);
+      }
+    }
+  });
+  
+  // Optional: Search on button click
+  if (searchButton) {
+    searchButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      searchInput.focus();
+    });
+  }
+}
+
+// Search across all products (landing page)
+function searchAllProducts(searchTerm) {
+  // Combine all products from all categories
+  let allProducts = [];
+  
+  if (typeof products !== 'undefined' && products.length > 0) {
+    allProducts = allProducts.concat(products);
+  }
+  if (typeof manProducts !== 'undefined' && manProducts.length > 0) {
+    allProducts = allProducts.concat(manProducts);
+  }
+  if (typeof womanProducts !== 'undefined' && womanProducts.length > 0) {
+    allProducts = allProducts.concat(womanProducts);
+  }
+  if (typeof shoesProducts !== 'undefined' && shoesProducts.length > 0) {
+    allProducts = allProducts.concat(shoesProducts);
+  }
+  if (typeof perfumeProducts !== 'undefined' && perfumeProducts.length > 0) {
+    allProducts = allProducts.concat(perfumeProducts);
+  }
+  if (typeof watchProducts !== 'undefined' && watchProducts.length > 0) {
+    allProducts = allProducts.concat(watchProducts);
+  }
+  if (typeof bagProducts !== 'undefined' && bagProducts.length > 0) {
+    allProducts = allProducts.concat(bagProducts);
+  }
+  
+  // Filter by search term
+  const filtered = allProducts.filter(p => 
+    (p.name && p.name.toLowerCase().includes(searchTerm)) ||
+    (p.desc && p.desc.toLowerCase().includes(searchTerm)) ||
+    (p.brand && p.brand.toLowerCase().includes(searchTerm))
+  );
+  
+  console.log('Landing page search results for "' + searchTerm + '":', filtered.length);
+  
+  // Display in all available containers
+  displaySearchResultsOnLanding(filtered);
+}
+
+// Display search results in all landing page product containers
+function displaySearchResultsOnLanding(products) {
+  // Show search results section and hide other sections
+  const searchResultsSection = document.getElementById('search-results-section');
+  const cardsSection = document.querySelector('.cards-section');
+  const brandSection = document.querySelector('.brand-section');
+  const manWomanSection = document.querySelector('.man-woman');
+  
+  if (searchResultsSection) {
+    searchResultsSection.style.display = 'block';
+  }
+  if (cardsSection) {
+    cardsSection.style.display = 'none';
+  }
+  if (brandSection) {
+    brandSection.style.display = 'none';
+  }
+  if (manWomanSection) {
+    manWomanSection.style.display = 'none';
+  }
+  
+  // Display search results in dedicated container
+  const searchContainer = document.getElementById('search-results-container');
+  if (searchContainer) {
+    if (products.length === 0) {
+      searchContainer.innerHTML = '<p class="text-center text-muted w-100" style="grid-column: 1/-1;">No products found</p>';
+    } else {
+      searchContainer.innerHTML = '';
+      products.forEach(product => {
+        const card = createProductCard(product);
+        searchContainer.appendChild(card);
+      });
+    }
+  }
+}
+
+// Create product card element
+function createProductCard(product) {
+  const card = document.createElement('div');
+  card.className = 'card-item';
+  card.dataset.id = product.id;
+  const mainImg = product.images && product.images.length > 0 ? product.images[0] : 'placeholder.jpg';
+
+  card.innerHTML = `
+    <img src="${mainImg}" alt="${product.name}">
+    <h5>${product.name}</h5>
+    <div class="card-info">
+      <div style="flex: 1;">
+        <span>${product.desc}</span>
+      </div>
+      <div style="flex: 1; text-align: right;">
+        <span class="price">Rs ${product.price}</span>
+        ${product.discount ? `<span class="discount">${product.discount}%</span>` : ''}
+      </div>
+    </div>
+    <div class="card-footer">
+      <button class="buy-btn">BUY</button>
+      <button class="cart-btn">
+        <span class="material-symbols-outlined">shopping_cart</span>
+      </button>
+    </div>
+  `;
+  
+  attachCardButtonsForProduct(card, product);
+  return card;
+}
+
+// Restore all products on landing page
+function displayAllLandingProducts() {
+  // Hide search results section and show other sections
+  const searchResultsSection = document.getElementById('search-results-section');
+  const cardsSection = document.querySelector('.cards-section');
+  const brandSection = document.querySelector('.brand-section');
+  const manWomanSection = document.querySelector('.man-woman');
+  
+  if (searchResultsSection) {
+    searchResultsSection.style.display = 'none';
+  }
+  if (cardsSection) {
+    cardsSection.style.display = 'block';
+  }
+  if (brandSection) {
+    brandSection.style.display = 'block';
+  }
+  if (manWomanSection) {
+    manWomanSection.style.display = 'block';
+  }
+  
+  // Restore original products on landing page (limited to 4 each)
+  const manClothes = document.getElementById('man-clothes');
+  const womanWear = document.getElementById('woman-wear');
+  const cardsWrapper = document.getElementById('cards-wrapper');
+  
+  // Clear and restore man-clothes (first 4 only)
+  if (manClothes && typeof manProducts !== 'undefined') {
+    manClothes.innerHTML = '';
+    manProducts.slice(0, 4).forEach(product => {
+      const card = createProductCard(product);
+      manClothes.appendChild(card);
+    });
+  }
+  
+  // Clear and restore woman-wear (first 4 only)
+  if (womanWear && typeof womanProducts !== 'undefined') {
+    womanWear.innerHTML = '';
+    womanProducts.slice(0, 4).forEach(product => {
+      const card = createProductCard(product);
+      womanWear.appendChild(card);
+    });
+  }
+  
+  // Clear and restore cards-wrapper (first 4 only - deals/on sale)
+  if (cardsWrapper && typeof products !== 'undefined') {
+    cardsWrapper.innerHTML = '';
+    products.slice(0, 4).forEach(product => {
+      const card = createProductCard(product);
+      cardsWrapper.appendChild(card);
+    });
+  }
+}
+
+// Search in current category (category pages)
+function searchCurrentCategory(searchTerm) {
+  let filtered = [...allProductsForPage];
+  
+  // Apply existing filters first (brand, price, discount)
+  const selectedBrand = document.querySelector('input[name="brand"]:checked');
+  if (selectedBrand && selectedBrand.value.trim() !== '') {
+    filtered = filtered.filter(p => p.brand === selectedBrand.value);
+  }
+  
+  // Apply price filter
+  const priceNav = document.querySelector('.price-nav');
+  if (priceNav) {
+    const inputs = priceNav.querySelectorAll('input[type="number"]');
+    if (inputs.length >= 2) {
+      const minPrice = parseInt(inputs[0].value) || 0;
+      const maxPrice = parseInt(inputs[1].value) || 999999;
+      if (minPrice > 0 || maxPrice < 999999) {
+        filtered = filtered.filter(p => p.price >= minPrice && p.price <= maxPrice);
+      }
+    }
+  }
+  
+  // Apply discount filter
+  const discountNav = document.querySelector('.discount-nav');
+  if (discountNav) {
+    const inputs = discountNav.querySelectorAll('input[type="number"]');
+    if (inputs.length >= 2) {
+      const minDiscount = parseInt(inputs[0].value) || 0;
+      const maxDiscount = parseInt(inputs[1].value) || 999999;
+      if (minDiscount > 0 || maxDiscount < 999999) {
+        filtered = filtered.filter(p => {
+          const discount = p.discount || 0;
+          return discount >= minDiscount && discount <= maxDiscount;
+        });
+      }
+    }
+  }
+  
+  // Now apply search filter - search in name, desc, and brand
+  filtered = filtered.filter(p => 
+    (p.name && p.name.toLowerCase().includes(searchTerm)) ||
+    (p.desc && p.desc.toLowerCase().includes(searchTerm)) ||
+    (p.brand && p.brand.toLowerCase().includes(searchTerm))
+  );
+  
+  console.log('Search results for "' + searchTerm + '":', filtered.length);
+  displayProducts(filtered);
+}
+
+// Helper function to clear discount filter
+function clearDiscountFilter(button) {
+  const discountNav = button.closest('.discount-nav') || document.querySelector('.discount-nav');
+  if (discountNav) {
+    const inputs = discountNav.querySelectorAll('input[type="number"]');
+    inputs.forEach(input => input.value = '');
+  }
+}

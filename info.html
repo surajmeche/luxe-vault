@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Navbar & Hero Section</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ingo.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+ <div id="navbar"></div>
+
+
+
+
+<style>
+.info-img-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 150px;
+}
+
+.thumb {
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  height: 120px;
+  object-fit: cover;
+}
+
+.thumb:hover {
+  border: 2px solid #C9A24D;
+  transform: scale(1.05);
+}
+
+.thumb.active {
+  border: 2px solid #C9A24D;
+}
+
+.main-image {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#mainImg {
+  max-width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+}
+
+#mainVideo {
+  max-width: 100%;
+  max-height: 500px;
+}
+</style>
+<div class="main-section">
+    <div class="container information">
+        <div class="gallery-wrapper">
+            <!-- Thumbnails -->
+            <div class="info-img-section" id="info-img-section">
+                <!-- Thumbnails generated dynamically with JS -->
+            </div>
+
+            <!-- Main image/video -->
+            <div class="main-image">
+                <img id="mainImg" src="" alt="main product" class="img-fluid">
+                <iframe id="mainVideo" style="display: none; width: 100%; height: 100%; border: none;" src="" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <!-- Product details -->
+        <div class="item-values">
+            <h1 class="product-title mb-2">Nike Air Max</h1>
+
+            <span class="price">Rs 19999</span>
+
+            <p class="mb-4 product-desc">The Nike Huckberry 749 is a classic men's watch that features a traditional dial with a vintage-inspired look. It has a stainless steel case with a black band, and a black dial with a white stripe. The watch has a black strap with a white logo on it. It is a must-have for any men's collection.</p>
+
+            <!-- Stock Status -->
+            <div class="stock-section mb-3">
+                <h5>Stock Availability</h5>
+                <p id="stock-status" class="stock-info">In Stock: <span id="stock-count">0</span> units</p>
+            </div>
+
+            <!-- Color Selection -->
+            <div class="color-section mb-3">
+                <h5>Colors</h5>
+                <div id="color-options" class="color-options">
+                    <!-- Colors generated dynamically with JS -->
+                </div>
+            </div>
+
+            <!-- Size Selection -->
+            <div class="size-section mb-3">
+                <h5>Sizes</h5>
+                <div id="size-options" class="size-options">
+                    <!-- Sizes generated dynamically with JS -->
+                </div>
+            </div>
+
+            <div class="button-section">
+                <button class="btn buy">Buy Now</button>
+                <button class="btn cart">Add to Cart</button>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<section class="cards-section">
+  <div class="container">
+
+    <!-- Decorative Images -->
+ 
+ 
+
+    <!-- Cards Grid -->
+         <p class="d-flex justify-content-center align-items-center text-warning fw-medium fs-5">On Sale</p>
+
+   <div class="cards-wrapper" id="cards-wrapper">
+
+      <!-- Cards generated dynamically with JS -->
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+ <div id="footer"></div>
+
+
+<!-- ================= BOOTSTRAP JS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/cart-manager.js"></script>
+<script src="js/info.js"></script>
+<script src="js/template.js"></script>
+</body>
+</html>
