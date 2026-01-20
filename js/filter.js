@@ -153,9 +153,9 @@ function setupRealtimeFilters() {
     });
   });
   
-  // Listen to discount input changes - use 'input' event for real-time filtering
-  document.querySelectorAll('.discount-nav input[type="number"]').forEach(input => {
-    input.addEventListener('input', function() {
+  // Listen to discount checkbox changes
+  document.querySelectorAll('.discount-nav input[type=\"checkbox\"]').forEach(input => {
+    input.addEventListener('change', function() {
       applyFilters();
     });
   });
@@ -238,20 +238,20 @@ function applyFilters() {
     }
   }
   
-  // Filter by discount - find discount inputs in the closest filter container
+  // Filter by discount & sale checkboxes
   const discountNav = document.querySelector('.discount-nav');
   if (discountNav) {
-    const inputs = discountNav.querySelectorAll('input[type="number"]');
-    if (inputs.length >= 2) {
-      const minDiscount = parseInt(inputs[0].value) || 0;
-      const maxDiscount = parseInt(inputs[1].value) || 999999;
-      if (minDiscount > 0 || maxDiscount < 999999) {
-        filtered = filtered.filter(p => {
-          const discount = p.discount || 0;
-          return discount >= minDiscount && discount <= maxDiscount;
-        });
-        console.log('Filtered by discount:', minDiscount, '-', maxDiscount, '| Results:', filtered.length);
-      }
+    const discountChecked = discountNav.querySelector('input[name=\"discount\"]:checked');
+    const saleChecked = discountNav.querySelector('input[name=\"sale\"]:checked');
+    
+    if (discountChecked || saleChecked) {
+      filtered = filtered.filter(p => {
+        const discount = p.discount || 0;
+        if (discountChecked && discount >= 25) return true;
+        if (saleChecked && discount > 0) return true;
+        return false;
+      });
+      console.log('Filtered by discount/sale options | Results:', filtered.length);
     }
   }
   

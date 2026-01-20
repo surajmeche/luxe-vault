@@ -86,15 +86,17 @@
 
       <li><hr class="dropdown-divider"></li>
 
-      <!-- Discount -->
-      <li><h6 class="dropdown-header">Discount</h6></li>
+      <!-- Discount & Sale -->
+      <li><h6 class="dropdown-header">Options</h6></li>
       <li class="px-2">
-        <label class="form-label mb-1">Min</label>
-        <input type="number" class="form-control form-control-sm mb-2" placeholder="0" value="">
+        <label class="d-flex align-items-center gap-2 mb-1">
+          <input type="checkbox" name="discount" class="form-check-input"> Discount
+        </label>
       </li>
       <li class="px-2">
-        <label class="form-label mb-1">Max</label>
-        <input type="number" class="form-control form-control-sm mb-2" placeholder="9999" value="">
+        <label class="d-flex align-items-center gap-2 mb-1">
+          <input type="checkbox" name="sale" class="form-check-input"> Sale
+        </label>
       </li>
 
       <li><hr class="dropdown-divider"></li>
@@ -111,7 +113,82 @@
   <!-- Hamburger icon for mobile -->
  
 
+<div class="middle-section d-flex mb-4">
+<div class="secondary-nav-container d-flex">
+    <div class="d-flex p-2 flex-column nav-inside ">
+    <div class="brand-nav">
+        <ul>
+            <li><h5 class="">Brands</h5></li>
+            <li class="p-2">
+                <label class="d-flex align-items-center gap-2 mb-0">
+                    <input type="radio" name="brand" value="" class="form-check-input golden-radio">
+                    Show All
+                </label>
+            </li>
+            <li class="p-2">
+                <label class="d-flex align-items-center gap-2 mb-0">
+                    <input type="radio" name="brand" value="Nike" class="form-check-input golden-radio">
+                    Nike
+                </label>
+            </li>
+            <li class="p-2">
+                <label class="d-flex align-items-center gap-2 mb-0">
+                    <input type="radio" name="brand" value="Adidas" class="form-check-input golden-radio">
+                    Adidas
+                </label>
+            </li>
+            <li class="p-2">
+                <label class="d-flex align-items-center gap-2 mb-0">
+                    <input type="radio" name="brand" value="Gucci" class="form-check-input golden-radio">
+                    Gucci
+                </label>
+            </li>
+            <li class="p-2">
+                <label class="d-flex align-items-center gap-2 mb-0">
+                    <input type="radio" name="brand" value="Luis Vuitton" class="form-check-input golden-radio">
+                    Luis Vuitton
+                </label>
+            </li>
+        </ul>
+    </div>
+    <div class="price-nav ">
+        <ul>
+            <li><h5 class="">Price</h5></li>
+            <li class="p-2">
+                <label class="">Min</label>
+                <input type="number" class="form-control form-control-sm  " placeholder="0" value="">
+            </li>
+            <li class="p-2">
+                <label class="">Max</label>
+                <input type="number" class="form-control form-control-sm " placeholder="9999" value="">
+            </li>
+        </ul>
+    <div class="discount-nav">
+          <ul>
+            <li><h5 class="">Options</h5></li>
+            <li class="p-2">
+                <label class="d-flex align-items-center gap-2 mb-0">
+                    <input type="checkbox" name="discount" class="form-check-input">
+                    Discount
+                </label>
+            </li>
+            <li class="p-2">
+                <label class="d-flex align-items-center gap-2 mb-0">
+                    <input type="checkbox" name="sale" class="form-check-input">
+                    Sale
+                </label>
+            </li>
+        </ul>
+    
+    </div>
+ 
+</div>
+       <button class="btn m-auto mb-2" style="border: 2px solid #C9A24D; color: #C9A24D;">Apply</button>
+</div>
 
+
+
+</div>
 
 <section class="cards-section">
   <div class="container">
@@ -131,61 +208,7 @@
   
 </section>
 
-<div class="trendy-section2006 mb-2">
-  <ul class="trendy-list w-100 d-flex flex-column justify-content-center align-items-center">
-    <li class="trendy-item w-100"><a href="#" class="trendy-link m-auto" data-filter="trending">Trending</a></li>
-    <li class="trendy-item w-100"><a href="#" class="trendy-link m-auto" data-filter="new-arrivals">New Arrivals</a></li>
-    <li class="trendy-item w-100"><a href="#" class="trendy-link m-auto" data-filter="best-sellers">Best Sellers</a></li>
-    <li class="trendy-item w-100"><a href="#" class="trendy-link m-auto" data-filter="best-quality">Best Quality</a></li>
-    <li class="trendy-item w-100"><a href="#" class="trendy-link m-auto" data-filter="sale">Sale</a></li>
-    <li class="trendy-item w-100"><a href="#" class="trendy-link m-auto" data-filter="discount">Discount</a></li>
-  </ul>
-</div>
 
-<style>
-  .trendy-section2006 {
-    margin-top: 120px;
-     position: sticky;
-       top: 100px; /* adjust so it sits below the main navbar */
-       align-self: flex-start; /* keeps it from stretching */
-       height: fit-content;
-       
-  }
-  .trendy-item {
-    width: 200px; /* same fixed width for all items */
-    border: 2px solid #C9A24D;
-    padding: 5px 10px;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
-    
-  }
-
-  .trendy-list {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-  
-    gap: 20px;
-  }
-  .trendy-link {
-    text-decoration: none;
-    font-size: 18px;
-    color: #C9A24D;
-    font-weight: bold;
-    transition: color 0.3s ease;
-  }
-    .trendy-item:hover {
-    background-color: #C9A24D;
-  }
-    .trendy-item:hover .trendy-link {
-    color: #fff;
-  }
-  @media screen and (max-width: 900px) {
-    .trendy-section2006 {
-     display: none;
-    }
-  }
-</style>
 </div>
 
 
