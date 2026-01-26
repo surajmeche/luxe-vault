@@ -139,6 +139,13 @@ function setupFilters() {
 }
 
 function setupRealtimeFilters() {
+  // Listen to gender radio button changes
+  document.querySelectorAll('input[name="gender"]').forEach(input => {
+    input.addEventListener('change', function() {
+      applyFilters();
+    });
+  });
+  
   // Listen to brand radio button changes
   document.querySelectorAll('input[name="brand"]').forEach(input => {
     input.addEventListener('change', function() {
@@ -206,6 +213,13 @@ function applyTrendyFilter(filterType) {
 
 function applyFilters() {
   let filtered = [...allProductsForPage];
+  
+  // Filter by gender - check all radio buttons on the page
+  const selectedGender = document.querySelector('input[name="gender"]:checked');
+  if (selectedGender && selectedGender.value.trim() !== '') {
+    filtered = filtered.filter(p => p.gender === selectedGender.value);
+    console.log('Filtered by gender:', selectedGender.value, '| Results:', filtered.length);
+  }
   
   // Filter by brand - check all radio buttons on the page
   const selectedBrand = document.querySelector('input[name="brand"]:checked');

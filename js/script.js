@@ -101,6 +101,7 @@ const manProducts = [
     images: ["https://i.pinimg.com/736x/23/e5/04/23e504c0340715dedd9ee503a55246f7.jpg", "shoe1-2.jpg", "https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg", "https://i.pinimg.com/736x/5f/b8/77/5fb8778d28addc867832324f3a552c9f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
+    gender: "Man",
     id: 201,
     stock: 12,
     sizes: ["6", "7", "8", "9", "10", "11", "12"],
@@ -114,6 +115,7 @@ const manProducts = [
     images: ["https://i.pinimg.com/736x/bb/db/12/bbdb12585ff709d7ee358d86a7d2e868.jpg", "hoodie1-2.jpg", "https://i.pinimg.com/736x/48/b8/10/48b8101bf681dca624173b045c67047d.jpg", "https://i.pinimg.com/736x/46/53/7b/46537b94daee45a0c445553eaba4969e.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
+    gender: "Man",
     id: 202,
     stock: 18,
     sizes: ["S", "M", "L", "XL", "XXL"],
@@ -127,6 +129,7 @@ const manProducts = [
     images: ["https://i.pinimg.com/1200x/d8/20/68/d8206835e100174a6affd66aa0c52f34.jpg", "shoe2-2.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
+    gender: "Man",
     id: 203,
     stock: 14,
     sizes: ["6", "7", "8", "9", "10", "11"],
@@ -140,6 +143,7 @@ const manProducts = [
     images: ["https://i.pinimg.com/736x/2e/c0/c4/2ec0c467afe6840035082f9b28491db6.jpg", "top2-2.jpg", "https://i.pinimg.com/736x/ec/ee/73/ecee734a0e7de314aaf424b81ddcf43f.jpg", "https://i.pinimg.com/736x/80/33/a4/8033a49a1af88a4e4b3e22abd2795173.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
+    gender: "Man",
     id: 204,
     stock: 22,
     sizes: ["XS", "S", "M", "L", "XL"],
@@ -157,6 +161,7 @@ const womanProducts = [
     images: ["https://i.pinimg.com/1200x/6e/3b/6c/6e3b6cff7af0c7e6445103d02f2bef5e.jpg", "shoe2-2.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
+    gender: "Woman",
     id: 301,
     stock: 16,
     sizes: ["5", "6", "7", "8", "9", "10"],
@@ -170,6 +175,7 @@ const womanProducts = [
     images: ["https://i.pinimg.com/736x/4e/eb/87/4eeb87bf5846416ea6b1118fc8cde99f.jpg", "top2-2.jpg", "https://i.pinimg.com/736x/ec/ee/73/ecee734a0e7de314aaf424b81ddcf43f.jpg", "https://i.pinimg.com/736x/80/33/a4/8033a49a1af88a4e4b3e22abd2795173.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
+    gender: "Woman",
     id: 302,
     stock: 25,
     sizes: ["XS", "S", "M", "L", "XL"],
@@ -183,6 +189,7 @@ const womanProducts = [
     images: ["https://i.pinimg.com/736x/0b/04/3f/0b043f52344b2b02ced9dd8180b7fd9f.jpg", "shoe1-2.jpg", "https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg", "https://i.pinimg.com/736x/5f/b8/77/5fb8778d28addc867832324f3a552c9f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
+    gender: "Woman",
     id: 303,
     stock: 11,
     sizes: ["5", "6", "7", "8", "9"],
@@ -196,6 +203,7 @@ const womanProducts = [
     images: ["https://i.pinimg.com/1200x/31/3b/dd/313bddd858f231c5644ae6e5d25947a9.jpg", "hoodie1-2.jpg", "https://i.pinimg.com/736x/48/b8/10/48b8101bf681dca624173b045c67047d.jpg", "https://i.pinimg.com/736x/46/53/7b/46537b94daee45a0c445553eaba4969e.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
+    gender: "Woman",
     id: 304,
     stock: 19,
     sizes: ["S", "M", "L", "XL"],
@@ -476,6 +484,7 @@ const bagProducts = [
     sizes: ["Small", "Medium", "Large"],
     colors: ["Brown", "Black"]
   }
+
 ];
 
 

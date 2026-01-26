@@ -55,6 +55,26 @@
       <span class="material-symbols-outlined">menu</span>
     </button>
     <ul class="dropdown-menu dropdown-menu-end p-3" aria-labelledby="mobileFiltersDropdown" style="min-width: 260px;">
+      <!-- Gender -->
+      <li><h6 class="dropdown-header">Gender</h6></li>
+      <li class="px-2">
+        <label class="d-flex align-items-center gap-2 mb-1">
+          <input type="radio" name="gender" value="" class="form-check-input golden-radio"> Show All
+        </label>
+      </li>
+      <li class="px-2">
+        <label class="d-flex align-items-center gap-2 mb-1">
+          <input type="radio" name="gender" value="Man" class="form-check-input golden-radio"> Man
+        </label>
+      </li>
+      <li class="px-2">
+        <label class="d-flex align-items-center gap-2 mb-1">
+          <input type="radio" name="gender" value="Woman" class="form-check-input golden-radio"> Woman
+        </label>
+      </li>
+
+      <li><hr class="dropdown-divider"></li>
+
       <!-- Brands -->
       <li><h6 class="dropdown-header">Brands</h6></li>
       <li class="px-2">
@@ -128,6 +148,29 @@
 <div class="middle-section d-flex mb-4">
 <div class="secondary-nav-container d-flex">
     <div class="d-flex p-2 flex-column nav-inside ">
+    <div class="gender-nav">
+        <ul>
+            <li><h5 class="">Gender</h5></li>
+            <li class="p-2">
+                <label class="d-flex align-items-center gap-2 mb-0">
+                    <input type="radio" name="gender" value="" class="form-check-input golden-radio">
+                    Show All
+                </label>
+            </li>
+            <li class="p-2">
+                <label class="d-flex align-items-center gap-2 mb-0">
+                    <input type="radio" name="gender" value="Man" class="form-check-input golden-radio">
+                    Man
+                </label>
+            </li>
+            <li class="p-2">
+                <label class="d-flex align-items-center gap-2 mb-0">
+                    <input type="radio" name="gender" value="Woman" class="form-check-input golden-radio">
+                    Woman
+                </label>
+            </li>
+        </ul>
+    </div>
     <div class="brand-nav">
         <ul>
             <li><h5 class="">Brands</h5></li>
