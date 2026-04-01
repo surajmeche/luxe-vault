@@ -101,7 +101,7 @@ styleSheet.textContent = `
 document.head.appendChild(styleSheet);
 
 // ================= FILTER FUNCTIONALITY =================
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('templatesLoaded', function() {
   initializeCategoryProducts();
   allProductsForPage = categoryProducts[currentPage] || [];
   currentGridId = pageGridMapping[currentPage] || 'products-grid';
@@ -123,12 +123,25 @@ function setupFilters() {
         btn.addEventListener('click', function(e) {
           e.preventDefault();
           applyFilters();
+          
+          // Auto-close the mobile Bootstrap dropdown after clicking apply
+          const dropMenu = btn.closest('.dropdown-menu');
+          if (dropMenu) {
+            const toggleId = dropMenu.getAttribute('aria-labelledby');
+            if (toggleId) {
+              const toggleBtn = document.getElementById(toggleId);
+              if (toggleBtn && typeof bootstrap !== 'undefined') {
+                const bsDropdown = bootstrap.Dropdown.getInstance(toggleBtn) || new bootstrap.Dropdown(toggleBtn);
+                bsDropdown.hide();
+              }
+            }
+          }
         });
       }
     });
     
-    // Add real-time filter listeners
-    setupRealtimeFilters();
+    // Real-time filter listeners disabled as requested by user
+    // setupRealtimeFilters();
     
     // Setup trendy section filter links
     setupTrendyFilters();
@@ -228,45 +241,40 @@ function applyFilters() {
     console.log('Filtered by brand:', selectedBrand.value, '| Results:', filtered.length);
   }
   
-  // Filter by price - find price inputs in the closest filter container
-  const priceInputs = document.querySelectorAll('input[type="number"]');
-  let minPriceInput = null;
-  let maxPriceInput = null;
+  // Filter by price - find price inputs globally (supports both desktop sidebar and mobile dropdown)
+  let minPrice = 0;
+  let maxPrice = 999999;
+  let priceFilterActive = false;
   
-  // Get price inputs from .price-nav or similar containers
-  const priceNav = document.querySelector('.price-nav');
-  if (priceNav) {
-    const inputs = priceNav.querySelectorAll('input[type="number"]');
-    if (inputs.length >= 2) {
-      minPriceInput = inputs[0];
-      maxPriceInput = inputs[1];
+  document.querySelectorAll('input[type="number"]').forEach(input => {
+    // If the element has a value typed into it
+    if (input.value) {
+      priceFilterActive = true;
+      const isMin = input.placeholder === "0" || (input.previousElementSibling && input.previousElementSibling.textContent.includes('Min'));
+      const isMax = input.placeholder === "9999" || (input.previousElementSibling && input.previousElementSibling.textContent.includes('Max'));
+      
+      if (isMin) minPrice = Math.max(minPrice, parseInt(input.value) || 0);
+      if (isMax) maxPrice = Math.min(maxPrice, parseInt(input.value) || 999999);
     }
+  });
+
+  if (priceFilterActive && (minPrice > 0 || maxPrice < 999999)) {
+    filtered = filtered.filter(p => p.price >= minPrice && p.price <= maxPrice);
+    console.log('Filtered by price:', minPrice, '-', maxPrice, '| Results:', filtered.length);
   }
   
-  if (minPriceInput && maxPriceInput) {
-    const minPrice = parseInt(minPriceInput.value) || 0;
-    const maxPrice = parseInt(maxPriceInput.value) || 999999;
-    if (minPrice > 0 || maxPrice < 999999) {
-      filtered = filtered.filter(p => p.price >= minPrice && p.price <= maxPrice);
-      console.log('Filtered by price:', minPrice, '-', maxPrice, '| Results:', filtered.length);
-    }
-  }
+  // Filter by discount & sale checkboxes globally
+  const discountChecked = document.querySelector('input[name="discount"]:checked');
+  const saleChecked = document.querySelector('input[name="sale"]:checked');
   
-  // Filter by discount & sale checkboxes
-  const discountNav = document.querySelector('.discount-nav');
-  if (discountNav) {
-    const discountChecked = discountNav.querySelector('input[name=\"discount\"]:checked');
-    const saleChecked = discountNav.querySelector('input[name=\"sale\"]:checked');
-    
-    if (discountChecked || saleChecked) {
-      filtered = filtered.filter(p => {
-        const discount = p.discount || 0;
-        if (discountChecked && discount >= 25) return true;
-        if (saleChecked && discount > 0) return true;
-        return false;
-      });
-      console.log('Filtered by discount/sale options | Results:', filtered.length);
-    }
+  if (discountChecked || saleChecked) {
+    filtered = filtered.filter(p => {
+      const discount = p.discount || 0;
+      if (discountChecked && discount >= 25) return true;
+      if (saleChecked && discount > 0) return true;
+      return false;
+    });
+    console.log('Filtered by discount/sale options | Results:', filtered.length);
   }
   
   console.log('Final filtered products:', filtered.length);
@@ -283,33 +291,37 @@ function displayProducts(products) {
   wrapper.innerHTML = '';
 
   if (products.length === 0) {
-    wrapper.innerHTML = '<p class="text-center text-muted w-100">No products found</p>';
+    const emptyTemplate = document.getElementById('tpl-no-products');
+    if (emptyTemplate) {
+      wrapper.appendChild(emptyTemplate.content.cloneNode(true));
+    } else {
+      console.warn('Template tpl-no-products not found');
+    }
+    return;
+  }
+
+  const template = document.getElementById('tpl-product-card');
+  if (!template) {
+    console.warn('Template tpl-product-card not found');
     return;
   }
 
   products.forEach(product => {
-    const card = document.createElement('div');
-    card.className = 'card-item';
+    const card = template.content.cloneNode(true).querySelector('.card-item');
     card.dataset.id = product.id;
-    const mainImg = product.images && product.images.length > 0 ? product.images[0] : 'placeholder.jpg';
+    const mainImg = product.images && product.images.length > 0 ? product.images[0] : 'image/placeholder.jpg';
 
-    card.innerHTML = `
-      <img src="${mainImg}" alt="${product.name}">
-      <h5>${product.name}</h5>
-      <div class="card-info">
-        <div style="flex: 1;">
-          <span>${product.desc}</span>
-        </div>
-        <div style="flex: 1; text-align: right;">
-          <span class="price">Rs ${product.price}</span>
-          ${currentPage === 'deal.html' && product.discount ? `<span class="discount">${product.discount}% OFF</span>` : ''}
-        </div>
-      </div>
-      <div class="card-buttons">
-        <button class="buy-btn">BUY</button>
-        <button class="cart-btn">ADD TO CART</button>
-      </div>
-    `;
+    card.querySelector('img').src = mainImg;
+    card.querySelector('img').alt = product.name;
+    card.querySelector('h5').textContent = product.name;
+    card.querySelector('.desc').textContent = product.desc;
+    card.querySelector('.price').textContent = `Rs ${product.price}`;
+    
+    if (currentPage === 'deal.html' && product.discount) {
+      const discEl = card.querySelector('.discount');
+      discEl.textContent = `${product.discount}% OFF`;
+      discEl.style.display = 'inline-block';
+    }
 
     card.addEventListener('click', function(e) {
       if (e.target.tagName === 'BUTTON') return;
@@ -415,13 +427,13 @@ function clearPriceFilter(button) {
 // ================= SEARCH FUNCTIONALITY =================
 function setupSearch() {
   // Find search input in navbar
-  const searchInput = document.querySelector('.search-container input[type="text"]');
+  const searchInput = document.querySelector('.search-container input[type="text"]') || document.querySelector('.nav-search-input');
   const searchButton = document.querySelector('.search-button');
   
   if (!searchInput) {
     // Wait for navbar to be loaded, then try again
-    console.log('Search input not found, retrying in 200ms...');
-    setTimeout(() => setupSearch(), 200);
+    console.log('Search input not found, retrying in 500ms...');
+    setTimeout(() => setupSearch(), 500);
     return;
   }
   
@@ -533,7 +545,12 @@ function displaySearchResultsOnLanding(products) {
   const searchContainer = document.getElementById('search-results-container');
   if (searchContainer) {
     if (products.length === 0) {
-      searchContainer.innerHTML = '<p class="text-center text-muted w-100" style="grid-column: 1/-1;">No products found</p>';
+      const emptyTemplate = document.getElementById('tpl-no-products');
+      if (emptyTemplate) {
+        searchContainer.appendChild(emptyTemplate.content.cloneNode(true));
+      } else {
+        console.warn('Template tpl-no-products not found');
+      }
     } else {
       searchContainer.innerHTML = '';
       products.forEach(product => {
@@ -546,30 +563,27 @@ function displaySearchResultsOnLanding(products) {
 
 // Create product card element
 function createProductCard(product) {
-  const card = document.createElement('div');
-  card.className = 'card-item';
-  card.dataset.id = product.id;
-  const mainImg = product.images && product.images.length > 0 ? product.images[0] : 'placeholder.jpg';
+  const template = document.getElementById('tpl-product-card-search');
+  if (!template) {
+    console.warn('Template tpl-product-card-search not found');
+    return document.createElement('div');
+  }
 
-  card.innerHTML = `
-    <img src="${mainImg}" alt="${product.name}">
-    <h5>${product.name}</h5>
-    <div class="card-info">
-      <div style="flex: 1;">
-        <span>${product.desc}</span>
-      </div>
-      <div style="flex: 1; text-align: right;">
-        <span class="price">Rs ${product.price}</span>
-        ${product.discount ? `<span class="discount">${product.discount}%</span>` : ''}
-      </div>
-    </div>
-    <div class="card-footer">
-      <button class="buy-btn">BUY</button>
-      <button class="cart-btn">
-        <span class="material-symbols-outlined">shopping_cart</span>
-      </button>
-    </div>
-  `;
+  const card = template.content.cloneNode(true).querySelector('.card-item');
+  card.dataset.id = product.id;
+  const mainImg = product.images && product.images.length > 0 ? product.images[0] : 'image/placeholder.jpg';
+
+  card.querySelector('img').src = mainImg;
+  card.querySelector('img').alt = product.name;
+  card.querySelector('h5').textContent = product.name;
+  card.querySelector('.desc').textContent = product.desc;
+  card.querySelector('.price').textContent = `Rs ${product.price}`;
+  
+  if (product.discount) {
+    const discEl = card.querySelector('.discount');
+    discEl.textContent = `${product.discount}%`;
+    discEl.style.display = 'inline-block';
+  }
   
   attachCardButtonsForProduct(card, product);
   return card;
@@ -639,33 +653,36 @@ function searchCurrentCategory(searchTerm) {
     filtered = filtered.filter(p => p.brand === selectedBrand.value);
   }
   
-  // Apply price filter
-  const priceNav = document.querySelector('.price-nav');
-  if (priceNav) {
-    const inputs = priceNav.querySelectorAll('input[type="number"]');
-    if (inputs.length >= 2) {
-      const minPrice = parseInt(inputs[0].value) || 0;
-      const maxPrice = parseInt(inputs[1].value) || 999999;
-      if (minPrice > 0 || maxPrice < 999999) {
-        filtered = filtered.filter(p => p.price >= minPrice && p.price <= maxPrice);
-      }
+  // Apply price filter globally
+  let minPrice = 0;
+  let maxPrice = 999999;
+  let priceFilterActive = false;
+  
+  document.querySelectorAll('input[type="number"]').forEach(input => {
+    if (input.value) {
+      priceFilterActive = true;
+      const isMin = input.placeholder === "0" || (input.previousElementSibling && input.previousElementSibling.textContent.includes('Min'));
+      const isMax = input.placeholder === "9999" || (input.previousElementSibling && input.previousElementSibling.textContent.includes('Max'));
+      if (isMin) minPrice = Math.max(minPrice, parseInt(input.value) || 0);
+      if (isMax) maxPrice = Math.min(maxPrice, parseInt(input.value) || 999999);
     }
+  });
+
+  if (priceFilterActive && (minPrice > 0 || maxPrice < 999999)) {
+    filtered = filtered.filter(p => p.price >= minPrice && p.price <= maxPrice);
   }
   
-  // Apply discount filter
-  const discountNav = document.querySelector('.discount-nav');
-  if (discountNav) {
-    const inputs = discountNav.querySelectorAll('input[type="number"]');
-    if (inputs.length >= 2) {
-      const minDiscount = parseInt(inputs[0].value) || 0;
-      const maxDiscount = parseInt(inputs[1].value) || 999999;
-      if (minDiscount > 0 || maxDiscount < 999999) {
-        filtered = filtered.filter(p => {
-          const discount = p.discount || 0;
-          return discount >= minDiscount && discount <= maxDiscount;
-        });
-      }
-    }
+  // Apply discount filter globally
+  const discountChecked = document.querySelector('input[name="discount"]:checked');
+  const saleChecked = document.querySelector('input[name="sale"]:checked');
+  
+  if (discountChecked || saleChecked) {
+    filtered = filtered.filter(p => {
+      const discount = p.discount || 0;
+      if (discountChecked && discount >= 25) return true;
+      if (saleChecked && discount > 0) return true;
+      return false;
+    });
   }
   
   // Now apply search filter - search in name, desc, and brand

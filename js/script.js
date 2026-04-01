@@ -47,7 +47,10 @@ const products = [
     images: ["https://i.pinimg.com/736x/46/53/7b/46537b94daee45a0c445553eaba4969e.jpg", "https://i.pinimg.com/736x/ec/ee/73/ecee734a0e7de314aaf424b81ddcf43f.jpg", "https://i.pinimg.com/736x/80/33/a4/8033a49a1af88a4e4b3e22abd2795173.jpg", "https://i.pinimg.com/736x/80/ab/53/80ab53f3e741c9d9c3aea00894ea238f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 104
+    id: 104,
+    stock: 15,
+    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    colors: ["Black", "Navy", "Gray", "White"]
   },
   { 
     name: "Adidas Hoodie", 
@@ -57,7 +60,10 @@ const products = [
     images: ["https://i.pinimg.com/736x/ec/ee/73/ecee734a0e7de314aaf424b81ddcf43f.jpg", "https://i.pinimg.com/736x/80/33/a4/8033a49a1af88a4e4b3e22abd2795173.jpg", "https://i.pinimg.com/736x/80/ab/53/80ab53f3e741c9d9c3aea00894ea238f.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 105
+    id: 105,
+    stock: 12,
+    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    colors: ["Black", "White", "Gray"]
   },
   { 
     name: "Adidas Hoodie", 
@@ -67,7 +73,10 @@ const products = [
     images: ["https://i.pinimg.com/736x/80/33/a4/8033a49a1af88a4e4b3e22abd2795173.jpg", "https://i.pinimg.com/736x/80/ab/53/80ab53f3e741c9d9c3aea00894ea238f.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg", "https://i.pinimg.com/736x/48/b8/10/48b8101bf681dca624173b045c67047d.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 106
+    id: 106,
+    stock: 18,
+    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    colors: ["Black", "Navy", "White", "Red"]
   },
   { 
     name: "Adidas Hoodie", 
@@ -77,7 +86,10 @@ const products = [
     images: ["https://i.pinimg.com/736x/80/ab/53/80ab53f3e741c9d9c3aea00894ea238f.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg", "https://i.pinimg.com/736x/48/b8/10/48b8101bf681dca624173b045c67047d.jpg", "https://i.pinimg.com/736x/46/53/7b/46537b94daee45a0c445553eaba4969e.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 107
+    id: 107,
+    stock: 20,
+    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    colors: ["Black", "Gray", "White"]
   },
   { 
     name: "Adidas Hoodie", 
@@ -87,7 +99,10 @@ const products = [
     images: ["https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg", "https://i.pinimg.com/736x/48/b8/10/48b8101bf681dca624173b045c67047d.jpg", "https://i.pinimg.com/736x/46/53/7b/46537b94daee45a0c445553eaba4969e.jpg", "https://i.pinimg.com/736x/ec/ee/73/ecee734a0e7de314aaf424b81ddcf43f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
-    id: 108
+    id: 108,
+    stock: 14,
+    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    colors: ["Black", "Navy", "Gray"]
   }
 ];
 
@@ -98,7 +113,7 @@ const manProducts = [
     desc: "Durable & Fancy", 
     price: 19999,
     discount: 15,
-    images: ["https://i.pinimg.com/736x/23/e5/04/23e504c0340715dedd9ee503a55246f7.jpg", "shoe1-2.jpg", "https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg", "https://i.pinimg.com/736x/5f/b8/77/5fb8778d28addc867832324f3a552c9f.jpg"],
+    images: ["https://i.pinimg.com/736x/23/e5/04/23e504c0340715dedd9ee503a55246f7.jpg", "https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg", "https://i.pinimg.com/736x/5f/b8/77/5fb8778d28addc867832324f3a552c9f.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
     gender: "Man",
@@ -112,7 +127,7 @@ const manProducts = [
     desc: "Durable & Fancy", 
     price: 10999,
     discount: 20,
-    images: ["https://i.pinimg.com/736x/bb/db/12/bbdb12585ff709d7ee358d86a7d2e868.jpg", "hoodie1-2.jpg", "https://i.pinimg.com/736x/48/b8/10/48b8101bf681dca624173b045c67047d.jpg", "https://i.pinimg.com/736x/46/53/7b/46537b94daee45a0c445553eaba4969e.jpg"],
+    images: ["https://i.pinimg.com/736x/bb/db/12/bbdb12585ff709d7ee358d86a7d2e868.jpg", "https://i.pinimg.com/736x/48/b8/10/48b8101bf681dca624173b045c67047d.jpg", "https://i.pinimg.com/736x/46/53/7b/46537b94daee45a0c445553eaba4969e.jpg", "https://i.pinimg.com/736x/ec/ee/73/ecee734a0e7de314aaf424b81ddcf43f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
     gender: "Man",
@@ -122,11 +137,11 @@ const manProducts = [
     colors: ["Black", "Gray", "White", "Red"]
   },
   { 
-    name: "  Shoes", 
+    name: "Adidas Shoes", 
     desc: "Durable & Fancy", 
     price: 12999,
     discount: 12,
-    images: ["https://i.pinimg.com/1200x/d8/20/68/d8206835e100174a6affd66aa0c52f34.jpg", "shoe2-2.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg"],
+    images: ["https://i.pinimg.com/1200x/d8/20/68/d8206835e100174a6affd66aa0c52f34.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg", "https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
     gender: "Man",
@@ -140,7 +155,7 @@ const manProducts = [
     desc: "Durable & Fancy", 
     price: 8999,
     discount: 28,
-    images: ["https://i.pinimg.com/736x/2e/c0/c4/2ec0c467afe6840035082f9b28491db6.jpg", "top2-2.jpg", "https://i.pinimg.com/736x/ec/ee/73/ecee734a0e7de314aaf424b81ddcf43f.jpg", "https://i.pinimg.com/736x/80/33/a4/8033a49a1af88a4e4b3e22abd2795173.jpg"],
+    images: ["https://i.pinimg.com/736x/2e/c0/c4/2ec0c467afe6840035082f9b28491db6.jpg", "https://i.pinimg.com/736x/ec/ee/73/ecee734a0e7de314aaf424b81ddcf43f.jpg", "https://i.pinimg.com/736x/80/33/a4/8033a49a1af88a4e4b3e22abd2795173.jpg", "https://i.pinimg.com/736x/80/ab/53/80ab53f3e741c9d9c3aea00894ea238f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
     gender: "Man",
@@ -158,7 +173,7 @@ const womanProducts = [
     desc: "Durable & Fancy", 
     price: 12999,
     discount: 18,
-    images: ["https://i.pinimg.com/1200x/6e/3b/6c/6e3b6cff7af0c7e6445103d02f2bef5e.jpg", "shoe2-2.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg"],
+    images: ["https://i.pinimg.com/1200x/6e/3b/6c/6e3b6cff7af0c7e6445103d02f2bef5e.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg", "https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
     gender: "Woman",
@@ -172,7 +187,7 @@ const womanProducts = [
     desc: "Durable & Fancy", 
     price: 8999,
     discount: 25,
-    images: ["https://i.pinimg.com/736x/4e/eb/87/4eeb87bf5846416ea6b1118fc8cde99f.jpg", "top2-2.jpg", "https://i.pinimg.com/736x/ec/ee/73/ecee734a0e7de314aaf424b81ddcf43f.jpg", "https://i.pinimg.com/736x/80/33/a4/8033a49a1af88a4e4b3e22abd2795173.jpg"],
+    images: ["https://i.pinimg.com/736x/4e/eb/87/4eeb87bf5846416ea6b1118fc8cde99f.jpg", "https://i.pinimg.com/736x/ec/ee/73/ecee734a0e7de314aaf424b81ddcf43f.jpg", "https://i.pinimg.com/736x/80/33/a4/8033a49a1af88a4e4b3e22abd2795173.jpg", "https://i.pinimg.com/736x/80/ab/53/80ab53f3e741c9d9c3aea00894ea238f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
     gender: "Woman",
@@ -186,7 +201,7 @@ const womanProducts = [
     desc: "Durable & Fancy", 
     price: 15999,
     discount: 10,
-    images: ["https://i.pinimg.com/736x/0b/04/3f/0b043f52344b2b02ced9dd8180b7fd9f.jpg", "shoe1-2.jpg", "https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg", "https://i.pinimg.com/736x/5f/b8/77/5fb8778d28addc867832324f3a552c9f.jpg"],
+    images: ["https://i.pinimg.com/736x/0b/04/3f/0b043f52344b2b02ced9dd8180b7fd9f.jpg", "https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg", "https://i.pinimg.com/736x/5f/b8/77/5fb8778d28addc867832324f3a552c9f.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
     gender: "Woman",
@@ -200,7 +215,7 @@ const womanProducts = [
     desc: " Durable & Fancy", 
     price: 10999,
     discount: 32,
-    images: ["https://i.pinimg.com/1200x/31/3b/dd/313bddd858f231c5644ae6e5d25947a9.jpg", "hoodie1-2.jpg", "https://i.pinimg.com/736x/48/b8/10/48b8101bf681dca624173b045c67047d.jpg", "https://i.pinimg.com/736x/46/53/7b/46537b94daee45a0c445553eaba4969e.jpg"],
+    images: ["https://i.pinimg.com/1200x/31/3b/dd/313bddd858f231c5644ae6e5d25947a9.jpg", "https://i.pinimg.com/736x/48/b8/10/48b8101bf681dca624173b045c67047d.jpg", "https://i.pinimg.com/736x/46/53/7b/46537b94daee45a0c445553eaba4969e.jpg", "https://i.pinimg.com/736x/ec/ee/73/ecee734a0e7de314aaf424b81ddcf43f.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
     gender: "Woman",
@@ -210,9 +225,6 @@ const womanProducts = [
     colors: ["Pink", "Purple", "White"]
   }
 ];
-
-
-
 
 const perfumeProducts = [
   { 
@@ -280,8 +292,8 @@ const perfumeProducts = [
     sizes: ["50ml", "100ml", "200ml"],
     colors: ["Blue", "Silver", "Black"]
   }
-  
 ];
+
 const watchProducts = [
   { 
     name: "Adidas Watch", 
@@ -348,8 +360,8 @@ const watchProducts = [
     sizes: ["40", "41", "42", "43", "44"],
     colors: ["Black", "Silver"]
   }
-  
 ];
+
 const shoesProducts = [
   { 
     name: "Adidas Shoes", 
@@ -369,7 +381,7 @@ const shoesProducts = [
     desc: "Durable & Fancy", 
     price: 15999,
     discount: 17,
-    images: ["https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg", "https://i.pinimg.com/736x/5f/b8/77/5fb8778d28addc867832324f3a552c9f.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057da460cce81fc6b9.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg"],
+    images: ["https://i.pinimg.com/736x/50/43/34/5043349814a66f3849748da10ef92f64.jpg", "https://i.pinimg.com/736x/5f/b8/77/5fb8778d28addc867832324f3a552c9f.jpg", "https://i.pinimg.com/736x/15/c6/88/15c68881ca2206057ca460cce81fc6b9.jpg", "https://i.pinimg.com/1200x/1b/4f/9d/1b4f9d4d3d0cdb87c4f91446d5e6a5e0.jpg"],
     video: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
     brand: "Adidas",
     id: 602,
@@ -416,6 +428,7 @@ const shoesProducts = [
     colors: ["Black", "White", "Blue"]
   }
 ];
+
 const bagProducts = [
   { 
     name: "Adidas Bag", 
@@ -455,8 +468,7 @@ const bagProducts = [
     stock: 21,
     sizes: ["Small", "Medium", "Large", "XL"],
     colors: ["Brown", "Black", "Tan"]
-  }
-  ,
+  },
   { 
     name: "Adidas Bag", 
     desc: "Durable & Fancy", 
@@ -469,8 +481,7 @@ const bagProducts = [
     stock: 17,
     sizes: ["Medium", "Large"],
     colors: ["Black", "Navy"]
-  }
-  ,
+  },
   { 
     name: "Adidas Bag", 
     desc: "Durable & Fancy", 
@@ -484,197 +495,123 @@ const bagProducts = [
     sizes: ["Small", "Medium", "Large"],
     colors: ["Brown", "Black"]
   }
-
 ];
-
-
 
 // ================= FUNCTION TO CREATE CARDS =================
 function createCards(products, containerId) {
   const wrapper = document.getElementById(containerId);
-  if (!wrapper) return; // 
+  if (!wrapper) return; 
+
+  const template = document.getElementById('tpl-product-card');
+  if (!template) {
+    console.warn('Template tpl-product-card not found');
+    return;
+  }
 
   products.forEach(product => {
-    const card = document.createElement("div");
-    card.className = "card-item";
+    const card = template.content.cloneNode(true).querySelector('.card-item');
     card.dataset.id = product.id;
-    const mainImg = product.images[0];
+    const mainImg = product.images && product.images.length > 0 ? product.images[0] : 'image/placeholder.jpg';
     
     // Show discount only for deal.html cards (cards-wrapper)
     const showDiscount = containerId === 'cards-wrapper';
-    const discountHTML = showDiscount && product.discount ? `<span class="discount">${product.discount}% OFF</span>` : '';
 
-    card.innerHTML = `
-      <img src="${mainImg}" alt="${product.name}">
-      <h5>${product.name}</h5>
-      <div class="card-info">
-        <div style="flex: 1;">
-          <span>${product.desc}</span>
-        </div>
-        <div style="flex: 1; text-align: right;">
-          <span class="price">Rs ${product.price}</span>
-          ${discountHTML}
-        </div>
-      </div>
-      <div class="card-buttons">
-        <button class="buy-btn">BUY</button>
-        <button class="cart-btn">ADD TO CART</button>
-      </div>
-    `;
+    card.querySelector('img').src = mainImg;
+    card.querySelector('img').alt = product.name;
+    card.querySelector('h5').textContent = product.name;
+    card.querySelector('.desc').textContent = product.desc;
+    card.querySelector('.price').textContent = `Rs ${product.price}`;
+    
+    if (showDiscount && product.discount) {
+      const discEl = card.querySelector('.discount');
+      discEl.textContent = `${product.discount}% OFF`;
+      discEl.style.display = 'inline-block';
+    }
+
     card.addEventListener('click', function (e) {
+      // If a button was clicked, ignore (BUY / ADD TO CART)
+      if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
 
-  // If a button was clicked, ignore (BUY / ADD TO CART)
-  if (e.target.tagName === 'BUTTON') return;
-
-  // Open info page with product id
-  window.location.href = `info.html?id=${product.id}`;
-});
+      // Open info page with product id
+      window.location.href = `info.html?id=${product.id}`;
+    });
 
     wrapper.appendChild(card);
   });
 }
 
-
 // ================= GENERATE ALL SECTIONS =================
-createCards(products.slice(0, 4), "cards-wrapper");     // On Sale (only first 4)
-createCards(manProducts.slice(0, 4), "man-clothes");    // Men (only first 4)
-createCards(womanProducts.slice(0, 4), "woman-wear");  // Women (only first 4)
-createCards(perfumeProducts, "products-grid");  // Perfume
-createCards(watchProducts, "watch-grid");  // Watches
-createCards(shoesProducts, "shoes-grid");  // Shoes
-createCards(bagProducts, "bag-grid");  // Bags
+document.addEventListener('templatesLoaded', () => {
+  createCards(products.slice(0, 4), "cards-wrapper");     // On Sale (only first 4)
+  createCards(manProducts.slice(0, 4), "man-clothes");    // Men (only first 4)
+  createCards(womanProducts.slice(0, 4), "woman-wear");   // Women (only first 4)
+  createCards(perfumeProducts, "products-grid");          // Perfume
+  createCards(watchProducts, "watch-grid");              // Watches
+  createCards(shoesProducts, "shoes-grid");              // Shoes
+  createCards(bagProducts, "bag-grid");                  // Bags
+});
 
-
-// ================= BUY BUTTON HANDLER =================
+// ================= BUY / ADD TO CART BUTTON HANDLERS =================
 document.addEventListener('click', (e) => {
-  if (e.target.classList.contains('buy-btn')) {
-    const card = e.target.closest('.card-item');
-    if (card) {
-      // Extract product data from card
-      const img = card.querySelector('img');
-      const name = card.querySelector('h5')?.textContent || 'Unknown Product';
-      const priceText = card.querySelector('.price')?.textContent || 'Rs 0';
-      const price = parseInt(priceText.replace(/[^\d]/g, ''));
-      const desc = card.querySelector('.card-info span')?.textContent || 'No description';
+  const buyBtn = e.target.closest('.buy-btn');
+  const cartBtn = e.target.closest('.cart-btn') || e.target.closest('.add-cart-btn');
 
-      const product = {
-        name,
-        price,
-        desc,
-        images: [img?.src || 'https://via.placeholder.com/200']
-      };
-
-      // Check if CartManager is available
-      if (typeof CartManager !== 'undefined') {
-        const cart = new CartManager();
-        cart.addToCart(product);
-        
-        // Redirect to checkout after brief delay
-        setTimeout(() => {
-          window.location.href = 'checkout.html';
-        }, 500);
-      } else {
-        // Fallback if CartManager is not loaded
-        console.warn('CartManager not loaded');
-        window.location.href = 'checkout.html';
-      }
-    }
-  }
-
-  // ================= ADD TO CART BUTTON HANDLER =================
-  if (e.target.classList.contains('cart-btn') || e.target.classList.contains('add-cart-btn')) {
+  if (buyBtn || cartBtn) {
     e.preventDefault();
     const card = e.target.closest('.card-item');
     if (card) {
-      const productId = card.dataset.id;
+      const productId = parseInt(card.dataset.id);
       
       // Find the product from all arrays
       let product = null;
-      if (typeof products !== 'undefined') {
-        for (let arr of [products, manProducts, womanProducts, perfumeProducts, watchProducts, shoesProducts, bagProducts]) {
-          if (arr) {
-            product = arr.find(p => p.id === parseInt(productId));
-            if (product) break;
-          }
-        }
+      const productArrays = [
+        typeof products !== 'undefined' ? products : [],
+        typeof manProducts !== 'undefined' ? manProducts : [],
+        typeof womanProducts !== 'undefined' ? womanProducts : [],
+        typeof perfumeProducts !== 'undefined' ? perfumeProducts : [],
+        typeof watchProducts !== 'undefined' ? watchProducts : [],
+        typeof shoesProducts !== 'undefined' ? shoesProducts : [],
+        typeof bagProducts !== 'undefined' ? bagProducts : []
+      ];
+
+      for (let arr of productArrays) {
+        product = arr.find(p => p.id === productId);
+        if (product) break;
       }
 
       // If product found, show modal
       if (product && typeof showProductModal !== 'undefined') {
+        if (buyBtn) {
+          window.redirectToCheckout = true;
+        }
         showProductModal(product);
       } else {
-        alert('Product details not found');
+        console.warn('Product details not found or modal function missing.');
+        // If it's a "BUY" button and we can't show modal, last resort redirect
+        if (buyBtn && !product) {
+          window.location.href = 'checkout.html';
+        }
       }
     }
   }
 });
 
-
-// image slider in index.html page //
-
-      const images = ['golden.jpg', 'https://i.pinimg.com/1200x/15/99/c9/1599c961ac7f6934216667d8d9205ada.jpg', 'https://i.pinimg.com/1200x/ee/c7/ce/eec7ce28701e41426a3da594f5dcf682.jpg'];
-      let currentIndex = 0;
-
-      const carouselInner = document.getElementById('carouselInner');
-      const frontImg = document.getElementById('frontImg');
-
-      // Only run carousel if elements exist
-      if (carouselInner && frontImg) {
-        // Build carousel items
-        images.forEach((src, idx) => {
-          const div = document.createElement('div');
-          div.className = 'carousel-item';
-          if (idx === 0) div.classList.add('active');
-          const img = document.createElement('img');
-          img.className = 'big d-block w-100';
-          img.src = src;
-          img.alt = `Slide ${idx + 1}`;
-          div.appendChild(img);
-          carouselInner.appendChild(div);
-        });
-
-        // Set initial front image
-        frontImg.src = images[0];
-
-        // Auto-slide every 3 seconds
-        setInterval(() => {
-          currentIndex = (currentIndex + 1) % images.length;
-          // Update active carousel item
-          [...carouselInner.children].forEach((el, idx) => {
-            el.classList.toggle('active', idx === currentIndex);
-          });
-          // Sync front image
-          frontImg.src = images[currentIndex];
-        }, 3000);
-      }
-    
-
-      // text slider //
-      const seasonTag = document.getElementById('seasonTag');
-      const seasonName = document.getElementById('seasonName');
-      const collectionName = document.getElementById('collectionName');
-      const tagline = document.getElementById('tagline');
-      
-      // Only run text slider if elements exist
-      if (seasonTag && seasonName && collectionName && tagline) {
-        const seasonData = [
-          { tag: 'new', season: 'WINTER', collection: 'COLLECTION', tagline: 'LUXURY YOU CAN WEAR' },
-          { tag: 'fresh', season: 'SPRING', collection: 'LINEUP', tagline: 'ELEGANCE IN BLOOM' },
-          { tag: 'hot', season: 'SUMMER', collection: 'SERIES', tagline: 'STAY COOL, STAY CHIC' },
-          { tag: 'cozy', season: 'AUTUMN', collection: 'EDIT', tagline: 'WARMTH WITH STYLE' }
-        ];
-        let index = 0;
-        setInterval(() => {
-          index = (index + 1) % seasonData.length;
-          seasonTag.textContent = seasonData[index].tag;
-          seasonName.textContent = seasonData[index].season;
-          collectionName.textContent = seasonData[index].collection;
-          tagline.textContent = seasonData[index].tagline;
-        }, 3000);
-      }
-  
-
-
-
-
-
+// ================= HERO CAROUSEL AUTO-SLIDE =================
+document.addEventListener('DOMContentLoaded', () => {
+  const heroCarouselElement = document.querySelector('#mainHeroCarousel');
+  if (heroCarouselElement) {
+    if (typeof bootstrap !== 'undefined') {
+      new bootstrap.Carousel(heroCarouselElement, {
+        interval: 5000,
+        ride: 'carousel',
+        pause: false // Prevents pausing on hover for a smoother feel
+      });
+    } else {
+      // Fallback if bootstrap is still loading
+      setInterval(() => {
+        const nextButton = heroCarouselElement.querySelector('.carousel-control-next');
+        if (nextButton) nextButton.click();
+      }, 5000);
+    }
+  }
+});

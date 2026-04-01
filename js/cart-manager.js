@@ -20,9 +20,15 @@ class CartManager {
 
   // Add item to cart
   addToCart(product) {
+    // Validate that size and color are specified (not N/A or empty)
+    if (!product.size || product.size === 'N/A' || !product.color || product.color === 'N/A') {
+      alert('Please select size and color before adding to cart');
+      return;
+    }
+
     // Check if item already exists in cart (including size and color)
-    const existingItem = this.cartItems.find(item => 
-      item.name === product.name && 
+    const existingItem = this.cartItems.find(item =>
+      item.name === product.name &&
       item.price === product.price &&
       item.size === product.size &&
       item.color === product.color
@@ -36,14 +42,15 @@ class CartManager {
         price: product.price,
         image: product.images[0],
         description: product.desc,
-        size: product.size || 'N/A',
-        color: product.color || 'N/A',
+        size: product.size,
+        color: product.color,
         quantity: 1,
         id: Date.now() // Simple unique ID
       });
     }
 
     this.saveCart();
+    this.updateCartBadge();
     this.showNotification(`${product.name} added to cart!`);
   }
 
@@ -51,6 +58,7 @@ class CartManager {
   removeFromCart(itemId) {
     this.cartItems = this.cartItems.filter(item => item.id !== itemId);
     this.saveCart();
+    this.updateCartBadge();
   }
 
   // Update quantity
@@ -59,6 +67,7 @@ class CartManager {
     if (item) {
       item.quantity = Math.max(1, quantity);
       this.saveCart();
+      this.updateCartBadge();
     }
   }
 
@@ -74,19 +83,16 @@ class CartManager {
 
   // Initialize cart event listeners
   initializeCartEvents() {
-    // Add event listeners to all ADD TO CART buttons
-    document.addEventListener('click', (e) => {
-      if (e.target.classList.contains('cart-btn') || e.target.classList.contains('add-cart-btn')) {
-        const card = e.target.closest('.card-item');
-        if (card) {
-          const product = this.extractProductFromCard(card);
-          this.addToCart(product);
-        }
-      }
-    });
+    // Note: Add to cart buttons are now handled by product-modal.js
+    // This ensures users must select size and color before adding to cart
 
     // Update cart badge on page load and whenever cart changes
     this.updateCartBadge();
+
+    // Also update badge after templates are loaded (navbar loads via template.js)
+    document.addEventListener('templatesLoaded', () => {
+      this.updateCartBadge();
+    });
   }
 
   // Extract product data from card element
@@ -107,9 +113,15 @@ class CartManager {
 
   // Show notification
   showNotification(message) {
-    // Create notification element
-    const notification = document.createElement('div');
-    notification.className = 'cart-notification';
+    // Get notification template
+    const template = document.getElementById('tpl-cart-notification');
+    if (!template) {
+      console.warn('Template tpl-cart-notification not found');
+      return;
+    }
+
+    // Create notification element from template
+    const notification = template.content.cloneNode(true).querySelector('.cart-notification');
     notification.textContent = message;
     notification.style.cssText = `
       position: fixed;
@@ -152,48 +164,29 @@ class CartManager {
 
   // Update cart badge in navbar
   updateCartBadge() {
-    let badge = document.querySelector('.cart-badge');
     const count = this.getCartCount();
+    const cartWrapper = document.querySelector('[data-cart-icon]');
+    
+    if (!cartWrapper) return;
 
-    if (count > 0) {
-      if (!badge) {
-        // Create badge if it doesn't exist
-        const cartIcon = document.querySelector('[data-cart-icon]');
-        if (cartIcon) {
-          badge = document.createElement('span');
-          badge.className = 'cart-badge';
-          badge.style.cssText = `
-            position: absolute;
-            top: -8px;
-            right: -8px;
-            background-color: #C9A24D;
-            color: white;
-            border-radius: 50%;
-            width: 24px;
-            height: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: bold;
-          `;
-          cartIcon.style.position = 'relative';
-          cartIcon.appendChild(badge);
-        }
-      }
-      if (badge) badge.textContent = count;
-    } else {
-      if (badge) badge.remove();
+    let badge = cartWrapper.querySelector('.cart-badge-amazon');
+    if (badge) {
+      badge.textContent = count;
+      // Always show for the Amazon-style 0
+      badge.style.display = 'block'; 
     }
   }
 }
 
 // Initialize cart manager when DOM is ready
 let cartManager;
+
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => {
     cartManager = new CartManager();
+    console.log('CartManager initialized on DOMContentLoaded');
   });
 } else {
   cartManager = new CartManager();
+  console.log('CartManager initialized immediately');
 }

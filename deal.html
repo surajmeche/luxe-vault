@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/x-icon" href="image/favicon.ico">
   <title>deals</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -12,299 +14,335 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="ingo.css">
-  <link rel="stylesheet" href="deal.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ingo.css">
+  <link rel="stylesheet" href="css/deal.css">
 </head>
+
 <body>
 
-<!-- ================= NAVBAR ================= -->
- <div id="navbar" class="sticky-top"></div>
+  <!-- ================= NAVBAR ================= -->
+  <div id="navbar" class="sticky-top"></div>
 
 
 
 
 
-<!-- Sale Info -->
-<div class="sale-info d-flex align-items-center justify-content-center px-2">
-  <div class="sale-info-text d-flex flex-nowrap align-items-center justify-content-center gap-2 flex-wrap">
-    <img src="golden.jpg" alt="photo" style="width: 200px; height: 200px; object-fit: cover;">
-    <span class="sale-tag fs-1 text-center">Winter Sale Up to 40% Off</span>
-    <img src="golden.jpg" alt="photo" style="width: 200px; height: 200px; object-fit: cover;">
+  <!-- Deals Hero Slider -->
+  <div id="dealsHeroCarousel" class="carousel slide carousel-fade mb-5" data-bs-ride="carousel" data-bs-interval="4000">
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#dealsHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#dealsHeroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#dealsHeroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+
+    <div class="carousel-inner" style="height: 85vh; min-height: 550px;">
+      <!-- Slide 1 -->
+      <div class="carousel-item active h-100">
+        <div class="h-100 w-100 d-flex flex-column justify-content-center align-items-center" style="background: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1920&q=80') center/cover; position: relative;">
+          <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(1,1,1,0.8), rgba(1,1,1,0.4));"></div>
+          <div style="z-index: 2; text-align: center;">
+            <p class="text-white-50 text-uppercase mb-2" style="letter-spacing: 4px; font-size: 14px;">Limited Time Offer</p>
+            <h1 class="display-3 text-white fw-bold mb-3" style="font-family: 'Playfair Display', serif;">Winter Sale Up to <span style="color: #C9A24D;">40% Off</span></h1>
+            <a href="#cards-wrapper" class="btn btn-outline-light px-4 py-2 rounded-pill mt-3" style="border-width: 2px;">Shop Now</a>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="carousel-item h-100">
+        <div class="h-100 w-100 d-flex flex-column justify-content-center align-items-center" style="background: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1920&q=80') center/cover; position: relative;">
+          <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(1,1,1,0.8), rgba(1,1,1,0.4));"></div>
+          <div style="z-index: 2; text-align: center;">
+            <p class="text-white-50 text-uppercase mb-2" style="letter-spacing: 4px; font-size: 14px;">Just Dropped</p>
+            <h1 class="display-3 text-white fw-bold mb-3" style="font-family: 'Playfair Display', serif;">New <span style="color: #C9A24D;">Arrivals</span></h1>
+            <a href="#cards-wrapper" class="btn btn-outline-light px-4 py-2 rounded-pill mt-3" style="border-width: 2px;">Explore Collection</a>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="carousel-item h-100">
+        <div class="h-100 w-100 d-flex flex-column justify-content-center align-items-center" style="background: url('https://images.unsplash.com/photo-1555529733-0e670560f7e1?auto=format&fit=crop&w=1920&q=80') center/cover; position: relative;">
+          <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(1,1,1,0.8), rgba(1,1,1,0.4));"></div>
+          <div style="z-index: 2; text-align: center;">
+            <p class="text-white-50 text-uppercase mb-2" style="letter-spacing: 4px; font-size: 14px;">Members Only</p>
+            <h1 class="display-3 text-white fw-bold mb-3" style="font-family: 'Playfair Display', serif;">Exclusive <span style="color: #C9A24D;">Rewards</span></h1>
+            <a href="#cards-wrapper" class="btn btn-outline-light px-4 py-2 rounded-pill mt-3" style="border-width: 2px;">Join The Club</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
 
-<!-- Divider -->
-<div class="d-flex flex-column align-items-center justify-content-center"><span class="underline-container"></span></div>
+  <!-- Category Navigation -->
 
-<!-- Category Navigation -->
-
-<div id="navigation-image"></div>
+  <div id="navigation-image"></div>
   <!-- Trendy filter bar -->
-<div class="trendy-bar  mb-2 mt-4">
-  <div class="d-flex flex-wrap justify-content-center gap-1">
-    <a href="#" class="btn btn-sm">Trending</a>
-    <a href="#" class="btn btn-sm">New</a>
-    <a href="#" class="btn btn-sm">Bestsellers</a>
-    <a href="#" class="btn btn-sm">Quality</a>
-    <a href="#" class="btn btn-sm">Sale</a>
-    <a href="#" class="btn btn-sm">Discount</a>
+  <div class="trendy-bar  mb-2 mt-4">
+    <div class="d-flex flex-wrap justify-content-center gap-1">
+      <a href="#" class="btn btn-sm">Trending</a>
+      <a href="#" class="btn btn-sm">New</a>
+      <a href="#" class="btn btn-sm">Bestsellers</a>
+      <a href="#" class="btn btn-sm">Quality</a>
+      <a href="#" class="btn btn-sm">Sale</a>
+      <a href="#" class="btn btn-sm">Discount</a>
+    </div>
+    <div class="dropdown d-lg-none ms-auto" style="position:relative; z-index:9999;">
+      <button class="btn dropdown-toggle" type="button" id="mobileFiltersDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end p-3" aria-labelledby="mobileFiltersDropdown" style="min-width: 260px;">
+        <!-- Gender -->
+        <li>
+          <h6 class="dropdown-header">Gender</h6>
+        </li>
+        <li class="px-2">
+          <label class="d-flex align-items-center gap-2 mb-1">
+            <input type="radio" name="gender" value="" class="form-check-input golden-radio"> Show All
+          </label>
+        </li>
+        <li class="px-2">
+          <label class="d-flex align-items-center gap-2 mb-1">
+            <input type="radio" name="gender" value="Man" class="form-check-input golden-radio"> Man
+          </label>
+        </li>
+        <li class="px-2">
+          <label class="d-flex align-items-center gap-2 mb-1">
+            <input type="radio" name="gender" value="Woman" class="form-check-input golden-radio"> Woman
+          </label>
+        </li>
+
+        <li>
+          <hr class="dropdown-divider">
+        </li>
+
+        <!-- Brands -->
+        <li>
+          <h6 class="dropdown-header">Brands</h6>
+        </li>
+        <li class="px-2">
+          <label class="d-flex align-items-center gap-2 mb-1">
+            <input type="radio" name="brand" value="" class="form-check-input golden-radio"> Show All
+          </label>
+        </li>
+        <li class="px-2">
+          <label class="d-flex align-items-center gap-2 mb-1">
+            <input type="radio" name="brand" value="Nike" class="form-check-input golden-radio"> Nike
+          </label>
+        </li>
+        <li class="px-2">
+          <label class="d-flex align-items-center gap-2 mb-1">
+            <input type="radio" name="brand" value="Adidas" class="form-check-input golden-radio"> Adidas
+          </label>
+        </li>
+        <li class="px-2">
+          <label class="d-flex align-items-center gap-2 mb-1">
+            <input type="radio" name="brand" value="Gucci" class="form-check-input golden-radio"> Gucci
+          </label>
+        </li>
+        <li class="px-2">
+          <label class="d-flex align-items-center gap-2 mb-1">
+            <input type="radio" name="brand" value="Luis Vuitton" class="form-check-input golden-radio"> Luis Vuitton
+          </label>
+        </li>
+
+        <li>
+          <hr class="dropdown-divider">
+        </li>
+
+        <!-- Price -->
+        <li>
+          <h6 class="dropdown-header">Price</h6>
+        </li>
+        <li class="px-2">
+          <label class="form-label mb-1">Min</label>
+          <input type="number" class="form-control form-control-sm mb-2" placeholder="0" value="">
+        </li>
+        <li class="px-2">
+          <label class="form-label mb-1">Max</label>
+          <input type="number" class="form-control form-control-sm mb-2" placeholder="9999" value="">
+        </li>
+
+        <li>
+          <hr class="dropdown-divider">
+        </li>
+
+        <!-- Discount & Sale -->
+        <li>
+          <h6 class="dropdown-header">Options</h6>
+        </li>
+        <li class="px-2">
+          <label class="d-flex align-items-center gap-2 mb-1">
+            <input type="checkbox" name="discount" class="form-check-input"> Discount
+          </label>
+        </li>
+        <li class="px-2">
+          <label class="d-flex align-items-center gap-2 mb-1">
+            <input type="checkbox" name="sale" class="form-check-input"> Sale
+          </label>
+        </li>
+
+        <li>
+          <hr class="dropdown-divider">
+        </li>
+
+        <!-- Apply Button -->
+        <li class="text-center">
+          <button class="btn btn-sm" style="border: 2px solid #C9A24D; color: #C9A24D;">Apply</button>
+        </li>
+      </ul>
+    </div>
   </div>
-   <div class="dropdown d-lg-none ms-auto" style="position:relative; z-index:9999;">
-    <button class="btn dropdown-toggle" type="button" id="mobileFiltersDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-      <span class="material-symbols-outlined">menu</span>
-    </button>
-    <ul class="dropdown-menu dropdown-menu-end p-3" aria-labelledby="mobileFiltersDropdown" style="min-width: 260px;">
-      <!-- Gender -->
-      <li><h6 class="dropdown-header">Gender</h6></li>
-      <li class="px-2">
-        <label class="d-flex align-items-center gap-2 mb-1">
-          <input type="radio" name="gender" value="" class="form-check-input golden-radio"> Show All
-        </label>
-      </li>
-      <li class="px-2">
-        <label class="d-flex align-items-center gap-2 mb-1">
-          <input type="radio" name="gender" value="Man" class="form-check-input golden-radio"> Man
-        </label>
-      </li>
-      <li class="px-2">
-        <label class="d-flex align-items-center gap-2 mb-1">
-          <input type="radio" name="gender" value="Woman" class="form-check-input golden-radio"> Woman
-        </label>
-      </li>
-
-      <li><hr class="dropdown-divider"></li>
-
-      <!-- Brands -->
-      <li><h6 class="dropdown-header">Brands</h6></li>
-      <li class="px-2">
-        <label class="d-flex align-items-center gap-2 mb-1">
-          <input type="radio" name="brand" value="" class="form-check-input golden-radio"> Show All
-        </label>
-      </li>
-      <li class="px-2">
-        <label class="d-flex align-items-center gap-2 mb-1">
-          <input type="radio" name="brand" value="Nike" class="form-check-input golden-radio"> Nike
-        </label>
-      </li>
-      <li class="px-2">
-        <label class="d-flex align-items-center gap-2 mb-1">
-          <input type="radio" name="brand" value="Adidas" class="form-check-input golden-radio"> Adidas
-        </label>
-      </li>
-      <li class="px-2">
-        <label class="d-flex align-items-center gap-2 mb-1">
-          <input type="radio" name="brand" value="Gucci" class="form-check-input golden-radio"> Gucci
-        </label>
-      </li>
-      <li class="px-2">
-        <label class="d-flex align-items-center gap-2 mb-1">
-          <input type="radio" name="brand" value="Luis Vuitton" class="form-check-input golden-radio"> Luis Vuitton
-        </label>
-      </li>
-
-      <li><hr class="dropdown-divider"></li>
-
-      <!-- Price -->
-      <li><h6 class="dropdown-header">Price</h6></li>
-      <li class="px-2">
-        <label class="form-label mb-1">Min</label>
-        <input type="number" class="form-control form-control-sm mb-2" placeholder="0" value="">
-      </li>
-      <li class="px-2">
-        <label class="form-label mb-1">Max</label>
-        <input type="number" class="form-control form-control-sm mb-2" placeholder="9999" value="">
-      </li>
-
-      <li><hr class="dropdown-divider"></li>
-
-      <!-- Discount & Sale -->
-      <li><h6 class="dropdown-header">Options</h6></li>
-      <li class="px-2">
-        <label class="d-flex align-items-center gap-2 mb-1">
-          <input type="checkbox" name="discount" class="form-check-input"> Discount
-        </label>
-      </li>
-      <li class="px-2">
-        <label class="d-flex align-items-center gap-2 mb-1">
-          <input type="checkbox" name="sale" class="form-check-input"> Sale
-        </label>
-      </li>
-
-      <li><hr class="dropdown-divider"></li>
-
-      <!-- Apply Button -->
-      <li class="text-center">
-        <button class="btn btn-sm" style="border: 2px solid #C9A24D; color: #C9A24D;">Apply</button>
-      </li>
-    </ul>
-  </div>
-</div>
-</div>
-</div>
   <!-- Hamburger icon for mobile -->
- 
 
-<div class="middle-section d-flex mb-4">
-<div class="secondary-nav-container d-flex">
-    <div class="d-flex p-2 flex-column nav-inside ">
-    <div class="gender-nav">
-        <ul>
-            <li><h5 class="">Gender</h5></li>
-            <li class="p-2">
-                <label class="d-flex align-items-center gap-2 mb-0">
-                    <input type="radio" name="gender" value="" class="form-check-input golden-radio">
-                    Show All
-                </label>
-            </li>
-            <li class="p-2">
-                <label class="d-flex align-items-center gap-2 mb-0">
-                    <input type="radio" name="gender" value="Man" class="form-check-input golden-radio">
-                    Man
-                </label>
-            </li>
-            <li class="p-2">
-                <label class="d-flex align-items-center gap-2 mb-0">
-                    <input type="radio" name="gender" value="Woman" class="form-check-input golden-radio">
-                    Woman
-                </label>
-            </li>
-        </ul>
-    </div>
-    <div class="brand-nav">
-        <ul>
-            <li><h5 class="">Brands</h5></li>
-            <li class="p-2">
-                <label class="d-flex align-items-center gap-2 mb-0">
-                    <input type="radio" name="brand" value="" class="form-check-input golden-radio">
-                    Show All
-                </label>
-            </li>
-            <li class="p-2">
-                <label class="d-flex align-items-center gap-2 mb-0">
-                    <input type="radio" name="brand" value="Nike" class="form-check-input golden-radio">
-                    Nike
-                </label>
-            </li>
-            <li class="p-2">
-                <label class="d-flex align-items-center gap-2 mb-0">
-                    <input type="radio" name="brand" value="Adidas" class="form-check-input golden-radio">
-                    Adidas
-                </label>
-            </li>
-            <li class="p-2">
-                <label class="d-flex align-items-center gap-2 mb-0">
-                    <input type="radio" name="brand" value="Gucci" class="form-check-input golden-radio">
-                    Gucci
-                </label>
-            </li>
-            <li class="p-2">
-                <label class="d-flex align-items-center gap-2 mb-0">
-                    <input type="radio" name="brand" value="Luis Vuitton" class="form-check-input golden-radio">
-                    Luis Vuitton
-                </label>
-            </li>
-        </ul>
-    </div>
-    <div class="price-nav ">
-        <ul>
-            <li><h5 class="">Price</h5></li>
-            <li class="p-2">
-                <label class="">Min</label>
-                <input type="number" class="form-control form-control-sm  " placeholder="0" value="">
-            </li>
-            <li class="p-2">
-                <label class="">Max</label>
-                <input type="number" class="form-control form-control-sm " placeholder="9999" value="">
-            </li>
-        </ul>
-    <div class="discount-nav">
+
+  <div class="middle-section d-flex mb-4">
+    <div class="secondary-nav-container d-flex">
+      <div class="d-flex p-2 flex-column nav-inside ">
+        <div class="gender-nav">
           <ul>
-            <li><h5 class="">Options</h5></li>
-            <li class="p-2">
-                <label class="d-flex align-items-center gap-2 mb-0">
-                    <input type="checkbox" name="discount" class="form-check-input">
-                    Discount
-                </label>
+            <li>
+              <h5 class="">Gender</h5>
             </li>
             <li class="p-2">
-                <label class="d-flex align-items-center gap-2 mb-0">
-                    <input type="checkbox" name="sale" class="form-check-input">
-                    Sale
-                </label>
+              <label class="d-flex align-items-center gap-2 mb-0">
+                <input type="radio" name="gender" value="" class="form-check-input golden-radio">
+                Show All
+              </label>
             </li>
-        </ul>
-    
+            <li class="p-2">
+              <label class="d-flex align-items-center gap-2 mb-0">
+                <input type="radio" name="gender" value="Man" class="form-check-input golden-radio">
+                Man
+              </label>
+            </li>
+            <li class="p-2">
+              <label class="d-flex align-items-center gap-2 mb-0">
+                <input type="radio" name="gender" value="Woman" class="form-check-input golden-radio">
+                Woman
+              </label>
+            </li>
+          </ul>
+        </div>
+        <div class="brand-nav">
+          <ul>
+            <li>
+              <h5 class="">Brands</h5>
+            </li>
+            <li class="p-2">
+              <label class="d-flex align-items-center gap-2 mb-0">
+                <input type="radio" name="brand" value="" class="form-check-input golden-radio">
+                Show All
+              </label>
+            </li>
+            <li class="p-2">
+              <label class="d-flex align-items-center gap-2 mb-0">
+                <input type="radio" name="brand" value="Nike" class="form-check-input golden-radio">
+                Nike
+              </label>
+            </li>
+            <li class="p-2">
+              <label class="d-flex align-items-center gap-2 mb-0">
+                <input type="radio" name="brand" value="Adidas" class="form-check-input golden-radio">
+                Adidas
+              </label>
+            </li>
+            <li class="p-2">
+              <label class="d-flex align-items-center gap-2 mb-0">
+                <input type="radio" name="brand" value="Gucci" class="form-check-input golden-radio">
+                Gucci
+              </label>
+            </li>
+            <li class="p-2">
+              <label class="d-flex align-items-center gap-2 mb-0">
+                <input type="radio" name="brand" value="Luis Vuitton" class="form-check-input golden-radio">
+                Luis Vuitton
+              </label>
+            </li>
+          </ul>
+        </div>
+        <div class="price-nav ">
+          <ul>
+            <li>
+              <h5 class="">Price</h5>
+            </li>
+            <li class="p-2">
+              <label class="">Min</label>
+              <input type="number" class="form-control form-control-sm  " placeholder="0" value="">
+            </li>
+            <li class="p-2">
+              <label class="">Max</label>
+              <input type="number" class="form-control form-control-sm " placeholder="9999" value="">
+            </li>
+          </ul>
+          <div class="discount-nav">
+            <ul>
+              <li>
+                <h5 class="">Options</h5>
+              </li>
+              <li class="p-2">
+                <label class="d-flex align-items-center gap-2 mb-0">
+                  <input type="checkbox" name="discount" class="form-check-input">
+                  Discount
+                </label>
+              </li>
+              <li class="p-2">
+                <label class="d-flex align-items-center gap-2 mb-0">
+                  <input type="checkbox" name="sale" class="form-check-input">
+                  Sale
+                </label>
+              </li>
+            </ul>
+
+          </div>
+
+        </div>
+        <button class="btn m-auto mb-2" style="border: 2px solid #C9A24D; color: #C9A24D;">Apply</button>
+      </div>
+
+
+
     </div>
- 
-</div>
-       <button class="btn m-auto mb-2" style="border: 2px solid #C9A24D; color: #C9A24D;">Apply</button>
-</div>
+
+    <section class="cards-section">
+      <div class="container">
+
+        <!-- Decorative Images -->
 
 
 
-</div>
+        <!-- Cards Grid -->
 
-<section class="cards-section">
-  <div class="container">
+        <div class="cards-wrapper" id="cards-wrapper">
 
-    <!-- Decorative Images -->
- 
-   
+          <!-- Cards generated dynamically with JS -->
+        </div>
 
-    <!-- Cards Grid -->
+      </div>
 
-   <div class="cards-wrapper" id="cards-wrapper">
+    </section>
 
-      <!-- Cards generated dynamically with JS -->
-    </div>
-    
+
   </div>
-  
-</section>
-
-
-</div>
 
 
 
-<!-- Footer placeholder: external footer.html injected via JS -->
- <div id="footer"></div>
+  <!-- Footer placeholder: external footer.html injected via JS -->
+  <div id="footer"></div>
 
 
 
 
-<!-- ================= BOOTSTRAP JS ================= -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/cart-manager.js"></script>
-<script src="js/script.js"></script>
-<script src="js/filter.js"></script>
-<script src="js/template.js"></script>
+  <!-- ================= BOOTSTRAP JS ================= -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/cart-manager.js"></script>
+  <script src="js/product-modal.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/template.js"></script>
 
-<!-- Rotating Sale Info Images -->
-<!-- ================= BOOTSTRAP JS ================= -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/cart-manager.js"></script>
-<script src="js/product-modal.js"></script>
-<script src="js/script.js"></script>
-<script src="js/filter.js"></script>
-<script src="js/template.js"></script>
 
-<script>
-  const saleImages = ['golden.jpg', 'uff.jpg', 'woman-man.jpg'];
-  let currentImageIndex = 0;
-  
-  const saleInfoImages = document.querySelectorAll('.sale-info-text img');
-  
-  if (saleInfoImages.length > 0) {
-    setInterval(() => {
-      currentImageIndex = (currentImageIndex + 1) % saleImages.length;
-      saleInfoImages.forEach(img => {
-        img.src = saleImages[currentImageIndex];
-      });
-    }, 3000);
-  }
-</script>
 
 </body>
+
 </html>

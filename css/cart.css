@@ -1,0 +1,324 @@
+/* Dark Luxury Cart Styling */
+
+section.container-fluid {
+    font-family: 'poppins', sans-serif !important;
+    position: relative;
+    z-index: 1;
+    min-height: 400px;
+}
+
+.cart-container {
+    background-color: #0c0c0c;
+    border: 1px solid #333;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: #D4AE8A;
+    border-radius: 8px !important;
+    position: relative;
+    z-index: 1;
+}
+
+.cart-title {
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 0;
+    color: #C9A24D !important;
+    font-family: 'playfair display', serif !important;
+}
+
+.deselect-link {
+    color: #AE8C69 !important;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.deselect-link:hover {
+    text-decoration: underline;
+    color: #E6D7A3 !important;
+}
+
+.price-header {
+    font-size: 14px;
+    color: #AE8C69 !important;
+    text-align: right;
+    width: 100%;
+}
+
+.cart-item {
+    border-bottom: 1px solid #333;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    color: #D4AE8A;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.item-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: #C9A24D;
+}
+
+.item-image {
+    width: 180px;
+    object-fit: contain;
+    border: 2px solid #333;
+    border-radius: 8px;
+    background: #000;
+}
+
+.item-title {
+    font-size: 18px;
+    color: #E6D7A3 !important;
+    font-weight: 500;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.item-title:hover {
+    color: #fff !important;
+    text-decoration: underline;
+}
+
+.item-author {
+    color: #AE8C69;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.badge-bestseller {
+    background-color: #8A6A2F;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.bestseller-text {
+    color: #999;
+    font-size: 14px;
+}
+
+.item-format {
+    font-weight: bold;
+    font-size: 14px;
+    color: #D4AE8A;
+}
+
+.item-stock {
+    color: #79a834 !important; /* Soft green */
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.item-delivery {
+    font-size: 14px;
+    color: #ccc;
+}
+
+.item-free-returns {
+    color: #AE8C69;
+    font-size: 14px;
+}
+
+.gift-option {
+    font-size: 14px;
+    margin-top: 5px;
+    color: #ccc;
+}
+
+.gift-option a {
+    color: #C9A24D !important;
+}
+
+.gift-option input {
+    margin-right: 5px;
+    accent-color: #C9A24D;
+}
+
+.item-price-large {
+    font-size: 18px;
+    font-weight: bold;
+    color: #C9A24D !important;
+    text-align: right;
+}
+
+.item-actions {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.item-actions a {
+    color: #AE8C69;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.item-actions a:hover {
+    text-decoration: underline;
+    color: #E6D7A3;
+}
+
+.item-actions .separator {
+    color: #444;
+}
+
+.qty-select {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid #C9A24D;
+    background-color: #1a1a1a;
+    color: #D4AE8A;
+    box-shadow: 0 2px 5px rgba(0,0,0,.5);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Sidebar Styling */
+.sidebar-box {
+    background-color: #0c0c0c;
+    border: 1px solid #333;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: #D4AE8A;
+    border-radius: 8px !important;
+}
+
+.subtotal-text {
+    font-size: 18px;
+    font-weight: 400;
+    color: #E6D7A3 !important;
+}
+
+.checkout-btn {
+    background: linear-gradient(135deg, #C9A24D 0%, #E6D7A3 50%, #C9A24D 100%) !important;
+    color: #010101 !important;
+    border: none !important;
+    font-weight: bold;
+    width: 100%;
+    border-radius: 8px !important;
+    padding: 10px 0 !important;
+    font-size: 15px !important;
+    box-shadow: 0 4px 10px rgba(200, 162, 74, 0.2);
+    text-decoration: none;
+    display: inline-block;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.checkout-btn:hover {
+    box-shadow: 0 4px 15px rgba(200, 162, 74, 0.4);
+    transform: translateY(-2px);
+}
+
+.prime-box {
+    border: 1px solid #333;
+}
+
+.btn-prime-trial {
+    background-color: transparent;
+    border: 1px solid #C9A24D;
+    border-radius: 8px;
+    color: #C9A24D;
+    font-size: 13px;
+    padding: 6px 15px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+.btn-prime-trial:hover {
+    background-color: #C9A24D;
+    color: #010101;
+}
+
+.free-delivery-text {
+    color: #79a834;
+    font-size: 14px;
+}
+
+.check-icon {
+    color: #79a834;
+    font-size: 18px;
+    vertical-align: middle;
+    margin-right: 2px;
+}
+
+/* Update prime text color */
+.prime-text {
+    color: #C9A24D !important; 
+    font-style: italic; 
+    font-size: 1.2rem;
+}
+
+/* ================= MOBILE RESPONSIVENESS ================= */
+@media (max-width: 768px) {
+    .cart-container {
+        padding: 15px;
+    }
+
+    .cart-title {
+        font-size: 22px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+    
+    .cart-item > .me-3:first-child {
+        width: auto;
+    }
+    
+    .cart-item > .me-3:nth-child(2) {
+        width: calc(100% - 40px);
+        margin-right: 0 !important;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .cart-item > .flex-grow-1 {
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    .item-image {
+        width: 100%;
+        max-width: 200px;
+        margin: 0 auto;
+    }
+
+    /* Stack product title and price */
+    .flex-grow-1 > .d-flex.justify-content-between {
+        flex-direction: column;
+    }
+
+    .item-price-large {
+        text-align: left !important;
+        margin-top: 10px;
+        font-size: 20px;
+    }
+    
+    /* Make action links more tappable and wrap nicely */
+    .item-actions {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .item-actions .separator {
+        display: none; /* Hide pipes on mobile for cleaner wrapping */
+    }
+    
+    /* Side padding for Sidebar */
+    .sidebar-box {
+        padding: 15px;
+    }
+}

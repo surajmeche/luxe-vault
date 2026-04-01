@@ -6,47 +6,68 @@ function showProductModal(product) {
   const existingModal = document.getElementById('productSizeColorModal');
   if (existingModal) existingModal.remove();
 
-  // Create modal HTML
-  const modal = document.createElement('div');
-  modal.id = 'productSizeColorModal';
-  modal.className = 'product-modal-overlay';
-  modal.innerHTML = `
-    <div class="product-modal-content">
-      <button class="modal-close-btn">&times;</button>
-      <h4 class="modal-title">${product.name}</h4>
-      <p class="modal-price">Rs ${product.price}</p>
+  // Get modal overlay template
+  const overlayTemplate = document.getElementById('tpl-product-modal-overlay');
+  if (!overlayTemplate) {
+    console.warn('Template tpl-product-modal-overlay not found');
+    return;
+  }
 
-      <!-- Color Selection -->
-      <div class="modal-section">
-        <label class="modal-label">Select Color *</label>
-        <div class="modal-options" id="modalColors">
-          ${product.colors ? product.colors.map((color, idx) => `
-            <button class="modal-option-btn${idx === 0 ? ' active' : ''}" data-color="${color}">
-              ${color}
-            </button>
-          `).join('') : '<p class="text-muted">No colors available</p>'}
-        </div>
-      </div>
+  // Get modal content template
+  const contentTemplate = document.getElementById('tpl-product-modal');
+  if (!contentTemplate) {
+    console.warn('Template tpl-product-modal not found');
+    return;
+  }
 
-      <!-- Size Selection -->
-      <div class="modal-section">
-        <label class="modal-label">Select Size *</label>
-        <div class="modal-options" id="modalSizes">
-          ${product.sizes ? product.sizes.map((size, idx) => `
-            <button class="modal-option-btn${idx === 0 ? ' active' : ''}" data-size="${size}">
-              ${size}
-            </button>
-          `).join('') : '<p class="text-muted">No sizes available</p>'}
-        </div>
-      </div>
+  // Create modal overlay
+  const modal = overlayTemplate.content.cloneNode(true).querySelector('.product-modal-overlay');
+  
+  // Create modal content
+  const modalContent = contentTemplate.content.cloneNode(true);
+  
+  modalContent.querySelector('.modal-title').textContent = product.name;
+  modalContent.querySelector('.modal-price').textContent = `Rs ${product.price}`;
 
-      <!-- Action Buttons -->
-      <div class="modal-actions">
-        <button class="modal-btn modal-btn-cancel">Cancel</button>
-        <button class="modal-btn modal-btn-add-cart">Add to Cart</button>
-      </div>
-    </div>
-  `;
+  // Update button text based on action
+  const actionBtn = modalContent.querySelector('.modal-btn-add-cart');
+  if (window.redirectToCheckout) {
+    actionBtn.textContent = 'BUY NOW';
+  } else {
+    actionBtn.textContent = 'Add to Cart';
+  }
+
+  // Color Selection
+  const colorsContainer = modalContent.getElementById('modalColors');
+  const noColorsMsg = modalContent.querySelector('.no-colors-msg');
+  if (product.colors && product.colors.length > 0) {
+    product.colors.forEach((color, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'modal-option-btn' + (idx === 0 ? ' active' : '');
+      btn.dataset.color = color;
+      btn.textContent = color;
+      colorsContainer.appendChild(btn);
+    });
+  } else {
+    noColorsMsg.style.display = 'block';
+  }
+
+  // Size Selection
+  const sizesContainer = modalContent.getElementById('modalSizes');
+  const noSizesMsg = modalContent.querySelector('.no-sizes-msg');
+  if (product.sizes && product.sizes.length > 0) {
+    product.sizes.forEach((size, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'modal-option-btn' + (idx === 0 ? ' active' : '');
+      btn.dataset.size = size;
+      btn.textContent = size;
+      sizesContainer.appendChild(btn);
+    });
+  } else {
+    noSizesMsg.style.display = 'block';
+  }
+
+  modal.appendChild(modalContent);
 
   document.body.appendChild(modal);
 
@@ -111,9 +132,11 @@ function showProductModal(product) {
       color: selectedColor
     };
 
-    if (typeof CartManager !== 'undefined') {
-      const cartManager = new CartManager();
+    if (typeof cartManager !== 'undefined') {
       cartManager.addToCart(cartProduct);
+    } else if (typeof CartManager !== 'undefined') {
+      const cm = new CartManager();
+      cm.addToCart(cartProduct);
     }
 
     closeModal();

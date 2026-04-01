@@ -1,30 +1,114 @@
-<div id="navigation-image" class="navigation-img d-flex flex-column align-items-center justify-content-center px-2">
+<div id="navigation-image" class="navigation-img  d-flex flex-column align-items-center justify-content-center px-2" style="margin-top:175px;">
   <h2 class="sale-tag text-center">Shop Deals By Category</h2>
-  <div class="catagory-section d-flex align-items-center justify-content-center flex-wrap">
-    <a href="watch.html" class="catagory d-flex flex-column align-items-center justify-content-center text-decoration-none">
-      <img src="https://i.pinimg.com/1200x/5b/73/40/5b7340066d4117cfe579a9eb4caab4f9.jpg" alt="Watch" class="img-fluid">
-      <span class="catagory-tag fs-6 mt-2">Watch</span>
-    </a>
-    <a href="clothes.html" class="catagory d-flex flex-column align-items-center justify-content-center text-decoration-none">
-      <img src="https://i.pinimg.com/1200x/0a/9d/87/0a9d8747bd8f0349127302594bf3bc64.jpg" alt="Clothes" class="img-fluid">
-      <span class="catagory-tag fs-6 mt-2">Clothes</span>
-    </a>
-    <a href="shoes.html" class="catagory d-flex flex-column align-items-center justify-content-center text-decoration-none">
-      <img src="https://i.pinimg.com/1200x/2c/87/3b/2c873b37a06b135ab367f1d15d64f1a8.jpg" alt="Shoes" class="img-fluid">
-      <span class="catagory-tag fs-6 mt-2">Shoes</span>
-    </a>
-    <a href="bag.html" class="catagory d-flex flex-column align-items-center justify-content-center text-decoration-none">
-      <img src="https://i.pinimg.com/1200x/a6/3c/10/a63c101e62afa9c058fe59d718cb3d2f.jpg" alt="Bags" class="img-fluid">
-      <span class="catagory-tag fs-6 mt-2">Bags</span>
-    </a>
-    <a href="perfume.html" class="catagory d-flex flex-column align-items-center justify-content-center text-decoration-none">
-      <img src="https://i.pinimg.com/736x/73/3b/ab/733bab8fc475717d3e54eea4aa63fe9e.jpg" alt="Perfume" class="img-fluid">
-      <span class="catagory-tag fs-6 mt-2">Perfume</span>
-    </a>
+  
+  <div class="catagory-slider-wrapper">
+    <!-- Left Arrow -->
+    <button class="catagory-arrow catagory-arrow-left" id="catArrowLeft" aria-label="Scroll left">
+      <span class="material-symbols-outlined">chevron_left</span>
+    </button>
+
+    <div class="catagory-section" id="catagorySlider">
+      <a href="watch.html"
+        class="catagory d-flex flex-column align-items-center justify-content-center text-decoration-none">
+        <img src="https://i.pinimg.com/1200x/5b/73/40/5b7340066d4117cfe579a9eb4caab4f9.jpg" alt="Watch" class="img-fluid">
+        <span class="catagory-tag fs-6 mt-2">Watch</span>
+      </a>
+      <a href="clothes.html"
+        class="catagory d-flex flex-column align-items-center justify-content-center text-decoration-none">
+        <img src="https://i.pinimg.com/1200x/0a/9d/87/0a9d8747bd8f0349127302594bf3bc64.jpg" alt="Clothes"
+          class="img-fluid">
+        <span class="catagory-tag fs-6 mt-2">Clothes</span>
+      </a>
+      <a href="shoes.html"
+        class="catagory d-flex flex-column align-items-center justify-content-center text-decoration-none">
+        <img src="https://i.pinimg.com/1200x/2c/87/3b/2c873b37a06b135ab367f1d15d64f1a8.jpg" alt="Shoes" class="img-fluid">
+        <span class="catagory-tag fs-6 mt-2">Shoes</span>
+      </a>
+      <a href="bag.html"
+        class="catagory d-flex flex-column align-items-center justify-content-center text-decoration-none">
+        <img src="https://i.pinimg.com/1200x/a6/3c/10/a63c101e62afa9c058fe59d718cb3d2f.jpg" alt="Bags" class="img-fluid">
+        <span class="catagory-tag fs-6 mt-2">Bags</span>
+      </a>
+      <a href="perfume.html"
+        class="catagory d-flex flex-column align-items-center justify-content-center text-decoration-none">
+        <img src="https://i.pinimg.com/736x/73/3b/ab/733bab8fc475717d3e54eea4aa63fe9e.jpg" alt="Perfume"
+          class="img-fluid">
+        <span class="catagory-tag fs-6 mt-2">Perfume</span>
+      </a>
+    </div>
+
+    <!-- Right Arrow -->
+    <button class="catagory-arrow catagory-arrow-right" id="catArrowRight" aria-label="Scroll right">
+      <span class="material-symbols-outlined">chevron_right</span>
+    </button>
   </div>
 </div>
+
 <style>
-  .catagory{
+  .catagory {
     color: #C9A24D;
+    flex-shrink: 0;
+  }
+
+  /* ── Slider Wrapper ── */
+  .catagory-slider-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  /* ── The scrollable track ── */
+  .catagory-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 20px;
+    flex: 1;
+    /* Hide scrollbar across browsers */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .catagory-section::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ── Arrow Buttons ── */
+  .catagory-arrow {
+    display: none; /* hidden by default, shown via JS when scrollable */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #C9A24D;
+    color: #C9A24D;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    padding: 0;
+    line-height: 0;
+  }
+  .catagory-arrow:hover {
+    background: #C9A24D;
+    color: #000;
+  }
+  .catagory-arrow-left {
+    left: 0;
+  }
+  .catagory-arrow-right {
+    right: 0;
+  }
+  .catagory-arrow .material-symbols-outlined {
+    font-size: 22px;
   }
 </style>
+

@@ -132,7 +132,7 @@ function updateProductDisplay(product) {
   }
 }
 
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('templatesLoaded', function () {
   // Get product from URL and update display
   const product = getProductFromURL();
   if (product) {
